@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Container from "@/components/Container";
+import CTASection from "@/components/CTASection";
+import InsightsGrid from "@/components/InsightsGrid";
+
+export const metadata: Metadata = {
+  title: "Insights — Embedded Systems, IoT & Edge AI Articles",
+  description:
+    "Technical articles on embedded systems, IoT, Edge AI, TinyML, machine learning, mobile technology, and product engineering.",
+};
+
+export default function InsightsPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Insights"
+        title="Technical Perspectives on Connected Engineering"
+        description="Notes on embedded systems, IoT, Edge AI, TinyML, and the engineering decisions behind connected products."
+      />
+
+      <section className="relative bg-abyss py-20 lg:py-28">
+        <Container>
+          <InsightsGrid />
+        </Container>
+      </section>
+
+      <CTASection />
+    </>
+  );
+}

@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Container from "@/components/Container";
+import Reveal from "@/components/Reveal";
+import ServiceVisual from "@/components/ServiceVisual";
+import CTASection from "@/components/CTASection";
+import { services } from "@/data/services";
+
+export const metadata: Metadata = {
+  title: "Services — Embedded Systems, IoT, Mobile, Edge AI & TinyML",
+  description:
+    "Explore 360.Invo's engineering services: embedded systems and firmware, IoT devices, mobile application development, Edge AI, TinyML, and product prototyping.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="What We Engineer"
+        title="Engineering Capabilities Built to Work as One System"
+        description="Six disciplines, applied together — hardware, firmware, software, connectivity, and intelligence engineered as a single, connected product."
+      />
+
+      <section className="relative bg-abyss py-24 lg:py-32">
+        <Container>
+          <div className="flex flex-col gap-24 lg:gap-32">
+            {services.map((service, i) => (
+              <div
+                key={service.slug}
+                id={service.slug}
+                className="grid scroll-mt-32 grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16"
+              >
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <Reveal>
+                    <span className="font-display text-6xl font-semibold text-ink-faint/30 lg:text-7xl">
+                      {service.number}
+                    </span>
+                  </Reveal>
+                  <Reveal delay={0.05}>
+                    <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-ink lg:text-4xl">
+                      {service.title}
+                    </h2>
+                  </Reveal>
+                  <Reveal delay={0.1}>
+                    <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted lg:text-lg">
+                      {service.description}
+                    </p>
+                  </Reveal>
+                  <Reveal delay={0.15}>
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {service.capabilities.map((cap) => (
+                        <span
+                          key={cap}
+                          className="rounded-full border border-line-strong bg-navy-elevated px-3 py-1.5 text-xs font-medium text-ink-muted"
+                        >
+                          {cap}
+                        </span>
+                      ))}
+                    </div>
+                  </Reveal>
+                </div>
+
+                <Reveal delay={0.1} className={i % 2 === 1 ? "lg:order-1" : ""}>
+                  <div className="flex aspect-[4/3] items-center justify-center rounded-3xl border border-line-strong bg-navy-elevated p-10">
+                    <ServiceVisual type={service.visual} />
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CTASection />
+    </>
+  );
+}

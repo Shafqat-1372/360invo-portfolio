@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Cpu, Radio, BrainCircuit, Waves, Smartphone, Gauge, Boxes, FlaskConical } from "lucide-react";
+import Container from "@/components/Container";
+import Reveal from "@/components/Reveal";
+import Eyebrow from "@/components/Eyebrow";
+import CTASection from "@/components/CTASection";
+import { projects, type Project } from "@/data/projects";
+
+const categoryIcon: Record<Project["category"], typeof Cpu> = {
+  "Embedded Product": Cpu,
+  "IoT Device": Radio,
+  "Edge AI": BrainCircuit,
+  TinyML: Waves,
+  "Mobile IoT": Smartphone,
+  "Smart Sensors": Gauge,
+  "Connected Products": Boxes,
+  "Prototype Engineering": FlaskConical,
+};
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+  return {
+    title: `${project.title} — Case Study`,
+    description: project.summary,
+  };
+}
+
+const sections = [
+  { key: "challenge", label: "The Challenge" },
+  { key: "approach", label: "The Approach" },
+  { key: "solution", label: "The Engineering" },
+  { key: "outcome", label: "The Result" },
+] as const;
+
+export default async function ProjectCaseStudy({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
+
+  const Icon = categoryIcon[project.category];
+
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-line bg-abyss pb-16 pt-36 lg:pb-20 lg:pt-44">
+        <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.3]" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute left-1/2 top-[-20%] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald/15 blur-[130px]"
+          aria-hidden="true"
+        />
+        <Container className="relative">
+          <Reveal>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-emerald-bright"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              All Projects
+            </Link>
+          </Reveal>
+
+          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <Reveal delay={0.05}>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono-label rounded-full border border-line-strong bg-navy-elevated px-3 py-1 text-[10px] text-ink-faint">
+                    Concept Project
+                  </span>
+                  <Eyebrow tone="teal">{project.category}</Eyebrow>
+                </div>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <h1 className="font-display text-balance mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
+                  {project.title}
+                </h1>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted lg:text-lg">
+                  {project.summary}
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.1}>
+              <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-3xl border border-line-strong bg-navy-elevated">
+                <Icon className="h-10 w-10 text-emerald-bright" strokeWidth={1.4} />
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.2} className="mt-8">
+            <div className="flex flex-wrap gap-2">
+              {project.technology.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-line-strong bg-navy-elevated px-3.5 py-1.5 text-xs font-medium text-ink-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="relative bg-abyss py-20 lg:py-28">
+        <Container>
+          <div className="mx-auto max-w-3xl divide-y divide-line">
+            {sections.map((section, i) => (
+              <Reveal key={section.key} delay={i * 0.05} className="py-10 first:pt-0 last:pb-0">
+                <span className="font-mono-label text-xs text-emerald-bright">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight text-ink lg:text-3xl">
+                  {section.label}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink-muted lg:text-lg">
+                  {project[section.key]}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CTASection />
+    </>
+  );
+}
