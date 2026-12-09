@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import Container from "@/components/Container";
 import Eyebrow from "@/components/Eyebrow";
-import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppIcon } from "@/components/icons";
 import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
@@ -24,25 +23,32 @@ export default function ContactPage() {
       <Container className="relative">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
           <div>
-            <Reveal>
+            {/* Above the fold and the LCP element: animated with CSS so the
+                paint is not gated on hydration. */}
+            <div className="hero-in">
               <Eyebrow tone="muted">Get In Touch</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="font-display text-balance mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-                Have an Idea?
-                <br />
-                Let&apos;s Engineer It.
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-ink-muted lg:text-lg">
+            </div>
+            <h1
+              style={{ "--hero-delay": "0.05s" } as React.CSSProperties}
+              className="hero-rise font-display text-balance mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl"
+            >
+              Have an Idea?
+              <br />
+              Let&apos;s Engineer It.
+            </h1>
+            <p
+              style={{ "--hero-delay": "0.1s" } as React.CSSProperties}
+              className="hero-in mt-6 max-w-md text-base leading-relaxed text-ink-muted lg:text-lg">
                 Whether you are exploring a new product, developing an IoT solution,
                 building an embedded system, or bringing AI to the edge, let&apos;s
                 discuss what we can build together.
-              </p>
-            </Reveal>
+            </p>
 
-            <Reveal delay={0.15} id="talk">
+            <div
+              id="talk"
+              style={{ "--hero-delay": "0.15s" } as React.CSSProperties}
+              className="hero-in"
+            >
               <div className="mt-10 rounded-3xl border border-line-strong bg-navy-elevated p-7">
                 <span className="font-mono-label text-xs text-ink-faint">
                   Direct Contact
@@ -72,14 +78,18 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
 
-          <Reveal delay={0.1}>
-            <div className="rounded-3xl border border-line-strong bg-navy-elevated p-7 lg:p-10">
-              <ContactForm />
-            </div>
-          </Reveal>
+          {/* The form panel is the largest above-the-fold element and therefore
+              the LCP candidate. Animated with CSS rather than the JS-gated
+              Reveal so it paints without waiting for hydration. */}
+          <div
+            style={{ "--hero-delay": "0.1s" } as React.CSSProperties}
+            className="hero-in rounded-3xl border border-line-strong bg-navy-elevated p-7 lg:p-10"
+          >
+            <ContactForm />
+          </div>
         </div>
       </Container>
     </section>

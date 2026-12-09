@@ -214,7 +214,7 @@ export default function ContactForm() {
 
         <p className="mt-6 text-center text-xs leading-relaxed text-ink-faint">
           Or reach us directly at{" "}
-          <a className="text-emerald-bright hover:underline" href={mailtoHref(siteConfig.email)}>
+          <a className="text-emerald-bright underline underline-offset-2 decoration-emerald/40 hover:decoration-emerald-bright" href={mailtoHref(siteConfig.email)}>
             {siteConfig.email}
           </a>{" "}
           · {siteConfig.phone}
@@ -370,7 +370,7 @@ export default function ContactForm() {
         your browser blocks the tab, we&apos;ll show you other ways to reach us and keep
         everything you typed. Prefer email?{" "}
         <a
-          className="text-emerald-bright hover:underline"
+          className="text-emerald-bright underline underline-offset-2 decoration-emerald/40 hover:decoration-emerald-bright"
           href={mailtoHref(siteConfig.email, "New project inquiry — 360.Invo")}
         >
           {siteConfig.email}

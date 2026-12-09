@@ -64,7 +64,7 @@ export default function Footer() {
 
           {footerNav.map((group) => (
             <div key={group.title}>
-              <h3 className="font-mono-label text-xs text-ink-faint">{group.title}</h3>
+              <h2 className="font-mono-label text-xs text-ink-faint">{group.title}</h2>
               <ul className="mt-5 space-y-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -81,7 +81,7 @@ export default function Footer() {
           ))}
 
           <div>
-            <h3 className="font-mono-label text-xs text-ink-faint">Contact</h3>
+            <h2 className="font-mono-label text-xs text-ink-faint">Contact</h2>
             <ul className="mt-5 space-y-3">
               <li>
                 <a

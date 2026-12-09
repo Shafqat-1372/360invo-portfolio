@@ -32,7 +32,7 @@ export default function ServicesPage() {
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <Reveal>
-                    <span className="font-display text-6xl font-semibold text-ink-faint/30 lg:text-7xl">
+                    <span className="font-display text-6xl font-semibold text-ink-faint/70 lg:text-7xl">
                       {service.number}
                     </span>
                   </Reveal>

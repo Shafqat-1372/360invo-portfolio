@@ -37,19 +37,36 @@ export default function FounderSection() {
       />
 
       <Container className="relative">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-16">
           {/* Portrait — first in DOM so mobile stacks it above the text. */}
           <Reveal>
             <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
               <div className="relative rounded-xl border border-line-strong bg-navy-elevated p-3">
                 <CornerBrackets />
-                <Image
-                  src={founderPhoto}
-                  alt={alt}
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 80vw"
-                  className="h-auto w-full rounded-lg"
-                />
+                <div className="relative overflow-hidden rounded-lg">
+                  <Image
+                    src={founderPhoto}
+                    alt={alt}
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 360px, 80vw"
+                    className="h-auto w-full"
+                  />
+                  {/*
+                    Eases the portrait's light studio backdrop into the dark
+                    surface so it does not read as a bright rectangle pasted on.
+                    Purely an edge treatment: it is confined to the lower
+                    quarter and the outer ring, and does not alter the face
+                    or change the subject's appearance.
+                  */}
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-navy/55 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-abyss/25"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
               {/* Thin accent rule anchoring the frame to the brand. */}
               <div
@@ -60,7 +77,7 @@ export default function FounderSection() {
           </Reveal>
 
           {/* Profile */}
-          <div className="max-w-xl">
+          <div className="max-w-xl lg:max-w-none">
             <Reveal>
               <Eyebrow tone="muted" className="mb-6">
                 Leadership

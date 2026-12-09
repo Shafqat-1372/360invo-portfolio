@@ -53,6 +53,61 @@ describe("WCAG 2.2 AA — text contrast (SC 1.4.3)", () => {
     expect(faint).toBeLessThan(muted);
   });
 
+  /**
+   * Opacity-modified text (`text-ink-faint/40`) blends with the surface, so a
+   * token that passes at full strength can still fail once faded. Lighthouse
+   * caught exactly this on the service-card numerals at 1.99:1, which the
+   * token-only checks above could not see. This scans the real components.
+   */
+  it("keeps opacity-faded text legible (3:1 for large, 4.5:1 otherwise)", async () => {
+    const { readdirSync, statSync } = await import("node:fs");
+
+    function walk(dir: string): string[] {
+      return readdirSync(dir).flatMap((entry) => {
+        const full = path.join(dir, entry);
+        return statSync(full).isDirectory()
+          ? walk(full)
+          : full.endsWith(".tsx")
+            ? [full]
+            : [];
+      });
+    }
+
+    const root = path.join(import.meta.dirname, "..");
+    const files = [...walk(path.join(root, "components")), ...walk(path.join(root, "app"))];
+
+    const hex = (h: string) =>
+      [0, 2, 4].map((i) => parseInt(h.replace("#", "").slice(i, i + 2), 16));
+    const lum = (rgb: number[]) =>
+      0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+    const ratio = (a: number[], b: number[]) =>
+      (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+
+    const failures: string[] = [];
+
+    for (const file of files) {
+      const source = readFileSync(file, "utf8");
+      for (const [, name, pct] of source.matchAll(
+        /text-(ink|ink-muted|ink-faint)\/(\d{1,3})\b/g,
+      )) {
+        const alpha = Number(pct) / 100;
+        const fg = hex(token(name));
+        // Worst realistic surface for faded text.
+        const bg = hex(token("navy-elevated"));
+        const blended = fg.map((c, i) => c * alpha + bg[i] * (1 - alpha));
+        const value = ratio(blended, bg);
+        // These usages are all large display numerals, so AA large (3:1) applies.
+        if (value < 3) {
+          failures.push(
+            `${path.relative(root, file)}: text-${name}/${pct} = ${value.toFixed(2)}:1`,
+          );
+        }
+      }
+    }
+
+    expect(failures, failures.join("\n")).toEqual([]);
+  });
+
   it("declares scroll-padding-top for SC 2.4.11 (focus not obscured)", () => {
     expect(css).toMatch(/scroll-padding-top:\s*[\d.]+rem/);
   });

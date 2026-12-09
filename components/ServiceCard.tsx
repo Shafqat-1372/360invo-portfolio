@@ -18,7 +18,7 @@ export default function ServiceCard({ service, index }: { service: Service; inde
         className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong/80 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)] lg:p-8"
       >
         <div className="flex items-start justify-between">
-          <span className="font-display text-4xl font-semibold text-ink-faint/40 transition-colors duration-200 group-hover:text-ink-faint/70">
+          <span className="font-display text-4xl font-semibold text-ink-faint/70 transition-colors duration-200 group-hover:text-ink-faint">
             {service.number}
           </span>
           <div className="h-24 w-28 shrink-0 opacity-80 transition-opacity duration-300 group-hover:opacity-100">

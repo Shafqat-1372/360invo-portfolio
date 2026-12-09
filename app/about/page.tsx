@@ -26,6 +26,7 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             align="center"
+            animate={false}
             eyebrow="Vision"
             title="A Connected World Needs Intelligent Technology"
             description="The physical and digital worlds are converging — through connected devices, edge intelligence, and efficient computing embedded directly into products. We build toward a future where intelligent products are not the exception, but the expectation: automated, responsive, and engineered to work reliably in the real world."

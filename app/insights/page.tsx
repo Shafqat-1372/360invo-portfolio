@@ -21,6 +21,7 @@ export default function InsightsPage() {
 
       <section className="relative bg-abyss py-20 lg:py-28">
         <Container>
+          <h2 className="sr-only">All articles</h2>
           <InsightsGrid />
         </Container>
       </section>

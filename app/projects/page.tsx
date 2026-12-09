@@ -21,6 +21,7 @@ export default function ProjectsPage() {
 
       <section className="relative bg-abyss py-20 lg:py-28">
         <Container>
+          <h2 className="sr-only">All concept projects</h2>
           <ProjectsGrid />
         </Container>
       </section>
