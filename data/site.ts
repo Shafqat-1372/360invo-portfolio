@@ -17,3 +17,16 @@ export function whatsappHref(number: string, message?: string) {
   const params = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${number}${params}`;
 }
+
+// Opens the visitor's own mail client. Unlike the Gmail web compose link this
+// is a navigation rather than a pop-up, so it cannot be blocked — it is the
+// fallback offered when window.open is refused.
+export function mailtoHref(to: string, subject?: string, body?: string) {
+  // Deliberately NOT URLSearchParams: it encodes spaces as "+", which many
+  // mail clients render literally inside a mailto body. RFC 6068 wants
+  // percent-encoding, which is what encodeURIComponent produces.
+  const parts: string[] = [];
+  if (subject) parts.push(`subject=${encodeURIComponent(subject)}`);
+  if (body) parts.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${encodeURIComponent(to)}${parts.length ? `?${parts.join("&")}` : ""}`;
+}

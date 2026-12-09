@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, isValidElement, cloneElement } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { useState, useRef, isValidElement, cloneElement } from "react";
+import { CheckCircle2, AlertTriangle, Copy, Check, Mail } from "lucide-react";
 import { validateContactForm, formatContactMessage, type ContactFormData } from "@/lib/validation";
-import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
+import { siteConfig, gmailComposeHref, whatsappHref, mailtoHref } from "@/data/site";
 import { WhatsAppIcon } from "@/components/icons";
-import Button from "@/components/Button";
 import { cn } from "@/lib/utils";
 
 const projectTypes = [
@@ -36,12 +35,25 @@ const initialState: ContactFormData = {
   timeline: "",
 };
 
-type SentVia = "whatsapp" | "email" | null;
+type Channel = "whatsapp" | "email";
+
+/**
+ * Outcome of an attempt, never assumed.
+ *  - idle      : nothing attempted yet
+ *  - opened    : the compose window was verifiably opened
+ *  - blocked   : window.open was refused (popup blocker / in-app browser)
+ * The form's values are preserved in every state. They are cleared only when
+ * the user explicitly starts a new inquiry.
+ */
+type Status = "idle" | "opened" | "blocked";
 
 export default function ContactForm() {
   const [form, setForm] = useState<ContactFormData>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
-  const [sentVia, setSentVia] = useState<SentVia>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [channel, setChannel] = useState<Channel>("whatsapp");
+  const [copied, setCopied] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   function update<K extends keyof ContactFormData>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -51,53 +63,183 @@ export default function ContactForm() {
   function validate() {
     const validationErrors = validateContactForm(form);
     setErrors(validationErrors);
-    return Object.keys(validationErrors).length === 0;
+    const keys = Object.keys(validationErrors) as (keyof ContactFormData)[];
+    if (keys.length > 0) {
+      // Move focus to the first invalid field so keyboard and screen-reader
+      // users are taken to the problem rather than left at the submit button.
+      formRef.current?.querySelector<HTMLElement>(`#${keys[0]}`)?.focus();
+      return false;
+    }
+    return true;
   }
 
-  function handleSendWhatsApp() {
+  /**
+   * Opens the chosen compose window and reports what ACTUALLY happened.
+   * window.open returns null when blocked; some environments return a handle
+   * that is already closed. Both are treated as failure.
+   */
+  function send(target: Channel) {
     if (!validate()) return;
+
     const message = formatContactMessage(form);
-    window.open(whatsappHref(siteConfig.whatsappNumber, message), "_blank", "noopener,noreferrer");
-    setSentVia("whatsapp");
-    setForm(initialState);
+    const url =
+      target === "whatsapp"
+        ? whatsappHref(siteConfig.whatsappNumber, message)
+        : gmailComposeHref(siteConfig.email, "New project inquiry — 360.Invo", message);
+
+    setChannel(target);
+
+    let win: Window | null = null;
+    try {
+      win = window.open(url, "_blank", "noopener,noreferrer");
+    } catch {
+      win = null;
+    }
+
+    if (!win || win.closed) {
+      setStatus("blocked");
+      return;
+    }
+
+    setStatus("opened");
   }
 
-  function handleSendEmail() {
-    if (!validate()) return;
+  async function copyDetails() {
     const message = formatContactMessage(form);
-    window.open(
-      gmailComposeHref(siteConfig.email, "New project inquiry — 360.Invo", message),
-      "_blank",
-      "noopener,noreferrer",
-    );
-    setSentVia("email");
-    setForm(initialState);
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard unavailable (insecure context or denied permission).
+      // The message stays on screen in the textarea for manual copying.
+      setCopied(false);
+    }
   }
 
-  if (sentVia) {
+  function startOver() {
+    setForm(initialState);
+    setErrors({});
+    setStatus("idle");
+  }
+
+  // Verifiably opened. This confirms the compose window opened -- NOT that the
+  // message was sent -- so the copy says exactly that.
+  if (status === "opened") {
     return (
-      <div className="flex flex-col items-center rounded-3xl border border-emerald/40 bg-emerald/5 p-12 text-center">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-col items-center rounded-3xl border border-emerald/40 bg-emerald/5 p-12 text-center"
+      >
         <CheckCircle2 className="h-10 w-10 text-emerald-bright" />
         <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight text-ink">
-          {sentVia === "whatsapp" ? "WhatsApp opened." : "Gmail opened."}
+          {channel === "whatsapp" ? "WhatsApp opened" : "Gmail opened"} — one step left
         </h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
-          Your project details are pre-filled in a new tab — just hit send there to reach
-          us directly.
+          Your project details are pre-filled in a new tab. <strong className="text-ink">
+          Press send there</strong> to reach us — nothing has been sent yet.
         </p>
-        <button
-          type="button"
-          onClick={() => setSentVia(null)}
-          className="mt-6 text-sm font-semibold text-emerald-bright hover:underline"
-        >
-          Send another message
-        </button>
+        <p className="mt-4 max-w-sm text-xs leading-relaxed text-ink-faint">
+          Your answers are still saved here in case you need them.
+        </p>
+        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="text-sm font-semibold text-emerald-bright hover:underline"
+          >
+            Back to the form
+          </button>
+          <span className="hidden text-ink-faint sm:inline" aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={startOver}
+            className="text-sm font-semibold text-ink-muted hover:text-ink hover:underline"
+          >
+            Start a new inquiry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Blocked. The form below is still populated; offer paths that cannot be blocked.
+  if (status === "blocked") {
+    const message = formatContactMessage(form);
+    return (
+      <div
+        role="alert"
+        className="rounded-3xl border border-amber-400/40 bg-amber-400/5 p-8 sm:p-10"
+      >
+        <div className="flex flex-col items-center text-center">
+          <AlertTriangle className="h-9 w-9 text-amber-300" />
+          <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight text-ink">
+            Your browser blocked the new tab
+          </h3>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+            Nothing was sent, and <strong className="text-ink">your answers are
+            saved</strong>. Use any option below — all of them work without pop-ups.
+          </p>
+        </div>
+
+        <div className="mt-7 flex flex-col gap-3">
+          <a
+            href={mailtoHref(siteConfig.email, "New project inquiry — 360.Invo", message)}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald px-7 py-4 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+          >
+            <Mail className="h-4 w-4" />
+            Open in my email app
+          </a>
+          <button
+            type="button"
+            onClick={copyDetails}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink-faint hover:bg-white/[0.03]"
+          >
+            {copied ? <Check className="h-4 w-4 text-emerald-bright" /> : <Copy className="h-4 w-4" />}
+            {copied ? "Copied — paste it to us" : "Copy my details"}
+          </button>
+          <button
+            type="button"
+            onClick={() => send(channel)}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink-muted transition-colors duration-200 hover:border-ink-faint hover:text-ink"
+          >
+            Try the pop-up again
+          </button>
+        </div>
+
+        <p aria-live="polite" className="sr-only">
+          {copied ? "Project details copied to clipboard" : ""}
+        </p>
+
+        <p className="mt-6 text-center text-xs leading-relaxed text-ink-faint">
+          Or reach us directly at{" "}
+          <a className="text-emerald-bright hover:underline" href={mailtoHref(siteConfig.email)}>
+            {siteConfig.email}
+          </a>{" "}
+          · {siteConfig.phone}
+        </p>
+
+        <div className="mt-7 border-t border-line pt-5 text-center">
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="text-sm font-semibold text-emerald-bright hover:underline"
+          >
+            Back to the form
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} noValidate className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <form
+      ref={formRef}
+      onSubmit={(e) => e.preventDefault()}
+      noValidate
+      className="grid grid-cols-1 gap-6 sm:grid-cols-2"
+    >
       <Field label="Name" htmlFor="name" error={errors.name}>
         <input
           id="name"
@@ -208,7 +350,7 @@ export default function ContactForm() {
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
         <button
           type="button"
-          onClick={handleSendWhatsApp}
+          onClick={() => send("whatsapp")}
           className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald px-7 py-4 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
         >
           <WhatsAppIcon className="h-4 w-4" />
@@ -216,15 +358,23 @@ export default function ContactForm() {
         </button>
         <button
           type="button"
-          onClick={handleSendEmail}
+          onClick={() => send("email")}
           className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink-faint hover:bg-white/[0.03]"
         >
           Send via Email
         </button>
       </div>
-      <p className="text-xs text-ink-faint sm:col-span-2">
-        Both options open with your project details pre-filled — nothing is sent until you
-        confirm on WhatsApp or Gmail.
+      <p className="text-xs leading-relaxed text-ink-muted sm:col-span-2">
+        Both options open a new tab with your details pre-filled —{" "}
+        <strong className="text-ink">nothing is sent until you press send there</strong>. If
+        your browser blocks the tab, we&apos;ll show you other ways to reach us and keep
+        everything you typed. Prefer email?{" "}
+        <a
+          className="text-emerald-bright hover:underline"
+          href={mailtoHref(siteConfig.email, "New project inquiry — 360.Invo")}
+        >
+          {siteConfig.email}
+        </a>
       </p>
     </form>
   );
