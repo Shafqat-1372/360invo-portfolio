@@ -37,13 +37,13 @@ export default function ServiceCard({ service, index }: { service: Service; inde
           {service.capabilities.slice(0, hovered ? service.capabilities.length : 4).map((cap) => (
             <span
               key={cap}
-              className="font-mono-label rounded-full border border-line-strong px-2.5 py-1 text-[10px] font-medium text-ink-faint"
+              className="font-mono-label rounded-full border border-line-strong px-2.5 py-1 text-[11px] font-medium text-ink-faint"
             >
               {cap}
             </span>
           ))}
           {!hovered && service.capabilities.length > 4 && (
-            <span className="font-mono-label rounded-full px-2.5 py-1 text-[10px] font-medium text-emerald-bright">
+            <span className="font-mono-label rounded-full px-2.5 py-1 text-[11px] font-medium text-emerald-bright">
               +{service.capabilities.length - 4} more
             </span>
           )}

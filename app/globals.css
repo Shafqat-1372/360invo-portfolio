@@ -1,22 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --color-abyss: #060709;
-  --color-navy: #09090d;
-  --color-navy-elevated: #0e0f14;
-  --color-navy-soft: #14161d;
-  --color-line: rgba(200, 210, 226, 0.08);
-  --color-line-strong: rgba(200, 210, 226, 0.14);
-  --color-ink: #f2f3f5;
-  --color-ink-muted: #9a9fab;
-  /* WCAG 2.2 AA (SC 1.4.3). Was #64686f, which scored 3.23-3.60:1 against the
-     four surface tokens and failed AA for text under 18px -- 16 of its 26 uses
-     are <=14px. #8b8f99 scores 5.58:1 (navy-soft) to 6.22:1 (abyss) while
-     staying clearly below ink-muted, so the tonal hierarchy is preserved. */
-  --color-ink-faint: #8b8f99;
-  --color-emerald: #0ea472;
-  --color-emerald-bright: #22b981;
-  --color-teal: #1fa9c9;
+  /* ---------------------------------------------------------------------
+     Surfaces — deep charcoal-navy, four deliberate steps so sections read as
+     distinct bands rather than one flat field. Replaces the previous
+     near-neutral blacks (#060709 / #09090d / #0e0f14 / #14161d).
+     --------------------------------------------------------------------- */
+  --color-abyss: #080b12;
+  --color-navy: #101827;
+  --color-navy-elevated: #151f30;
+  --color-navy-soft: #1a2436;
+
+  /* Borders — blue-grey, lifted for visibility against the lighter surfaces. */
+  --color-line: rgba(148, 170, 200, 0.12);
+  --color-line-strong: rgba(148, 170, 200, 0.22);
+
+  /* ---------------------------------------------------------------------
+     Text — three tiers, every one verified >= 4.5:1 (WCAG 2.2 AA, SC 1.4.3)
+     against all four surfaces above. Worst case is ink-faint on navy-soft
+     at 5.25:1. Hierarchy holds: faint 6.65 < muted 10.83 < ink 18.34 on abyss.
+     --------------------------------------------------------------------- */
+  --color-ink: #f5f7fa;
+  --color-ink-muted: #b7c1d0;
+  --color-ink-faint: #8b97a8;
+
+  /* Brand accent. `emerald` is the fill (dark text on it scores 9.13:1);
+     `emerald-bright` is the accent/hover tone used for text and rules. */
+  --color-emerald: #00c98d;
+  --color-emerald-bright: #2be0a6;
+  --color-teal: #38bde0;
   --color-blue: #1e3a8a;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -86,7 +98,24 @@ body {
   background: var(--color-abyss);
   color: var(--color-ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  /* Comfortable default measure for long-form copy; components override
+     where a tighter rhythm is wanted. */
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings sit tighter than body copy and never inherit the 1.65 measure. */
+h1, h2, h3, h4 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Caps the measure on long-form paragraphs. ~70ch is the readable range;
+   without it, body copy stretches the full column on wide screens. */
+.max-w-prose {
+  max-width: 68ch;
 }
 
 ::selection {
@@ -199,10 +228,16 @@ html.reveal-all .reveal {
   background-size: 56px 56px;
 }
 
+/* Mono eyebrow/label treatment. Tracking eased from 0.18em to 0.14em and a
+   11px floor applied: uppercase mono at 10px with wide tracking was the least
+   legible text on the site, and several instances carried material content
+   (the "Concept Project" disclosure among them). */
 .font-mono-label {
   font-family: var(--font-mono), ui-monospace, monospace;
-  letter-spacing: 0.18em;
+  font-size: max(0.6875rem, 1em);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  line-height: 1.5;
 }
 
 .no-scrollbar::-webkit-scrollbar {

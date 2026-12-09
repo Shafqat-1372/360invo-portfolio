@@ -22,7 +22,19 @@ export default function AboutPage() {
         title="Engineering the Future of Connected Technology"
       />
 
-      <section className="relative bg-abyss py-24 lg:py-32">
+      <section className="relative bg-abyss pb-20 pt-16 lg:pb-24 lg:pt-20">
+        <Container>
+          <SectionHeading
+            align="center"
+            eyebrow="Vision"
+            title="A Connected World Needs Intelligent Technology"
+            description="The physical and digital worlds are converging — through connected devices, edge intelligence, and efficient computing embedded directly into products. We build toward a future where intelligent products are not the exception, but the expectation: automated, responsive, and engineered to work reliably in the real world."
+          />
+        </Container>
+      </section>
+
+      <FounderSection />
+      <section className="relative border-t border-line bg-abyss py-24 lg:py-32">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
             <Reveal>
@@ -58,19 +70,6 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-
-      <section className="relative border-t border-line bg-navy py-24 lg:py-32">
-        <Container>
-          <SectionHeading
-            align="center"
-            eyebrow="Vision"
-            title="A Connected World Needs Intelligent Technology"
-            description="The physical and digital worlds are converging — through connected devices, edge intelligence, and efficient computing embedded directly into products. We build toward a future where intelligent products are not the exception, but the expectation: automated, responsive, and engineered to work reliably in the real world."
-          />
-        </Container>
-      </section>
-
-      <FounderSection />
       <WhyUsSection />
       <CTASection />
     </>

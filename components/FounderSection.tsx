@@ -8,14 +8,17 @@ import { founder } from "@/data/site";
 import founderPhoto from "@/public/founder.jpg";
 
 /**
- * Leadership portrait + introduction.
+ * Executive leadership profile.
  *
- * `founder.name` and `founder.designation` are null until confirmed, and this
- * component renders neither when they are. Nothing unverified about a real
- * person is published; filling them in at data/site.ts makes them appear.
+ * `founder.name` / `founder.designation` render only when set in data/site.ts.
+ * No employment history, qualifications or achievements are published here —
+ * only the details confirmed by the site owner. A test enforces this.
  *
- * The photo is statically imported so Next supplies intrinsic dimensions and a
- * generated blur placeholder — no layout shift while it loads.
+ * Layout: portrait first in DOM order, so mobile stacks portrait-above-text
+ * without any ordering hacks; two balanced columns from `lg` up.
+ * The photo is statically imported for intrinsic sizing (no CLS) and an
+ * automatic blur placeholder, and is never cropped — the frame follows the
+ * image's own 1000x1286 (~4:5) ratio.
  */
 export default function FounderSection() {
   const alt = founder.name
@@ -23,87 +26,84 @@ export default function FounderSection() {
     : founder.photoAlt;
 
   return (
-    <section className="relative overflow-hidden border-t border-line bg-abyss py-24 lg:py-32">
+    <section className="relative overflow-hidden border-t border-line bg-navy py-24 lg:py-32">
       <div
-        className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.18]"
+        className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.14]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute left-1/4 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/8 blur-[150px]"
+        className="pointer-events-none absolute left-[22%] top-1/2 h-[460px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/7 blur-[150px]"
         aria-hidden="true"
       />
 
       <Container className="relative">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-16">
-          {/* Portrait */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20">
+          {/* Portrait — first in DOM so mobile stacks it above the text. */}
           <Reveal>
-            <div className="relative mx-auto w-full max-w-[340px] lg:mx-0 lg:max-w-[400px]">
+            <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
               <div className="relative rounded-xl border border-line-strong bg-navy-elevated p-3">
                 <CornerBrackets />
-                <div className="clip-corner relative overflow-hidden rounded-lg bg-navy-soft">
-                  <Image
-                    src={founderPhoto}
-                    alt={alt}
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 340px, 80vw"
-                    className="h-auto w-full object-cover"
-                    priority={false}
-                  />
-                  {/* Unifies the portrait with the site's dark palette without
-                      altering the subject's appearance. */}
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/35 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                </div>
+                <Image
+                  src={founderPhoto}
+                  alt={alt}
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 80vw"
+                  className="h-auto w-full rounded-lg"
+                />
               </div>
+              {/* Thin accent rule anchoring the frame to the brand. */}
+              <div
+                className="absolute -bottom-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-emerald/60 to-transparent"
+                aria-hidden="true"
+              />
             </div>
           </Reveal>
 
-          {/* Copy */}
-          <div>
+          {/* Profile */}
+          <div className="max-w-xl">
             <Reveal>
-              <Eyebrow tone="muted" className="mb-5">
+              <Eyebrow tone="muted" className="mb-6">
                 Leadership
               </Eyebrow>
             </Reveal>
 
             <Reveal delay={0.05}>
-              <h2 className="font-display text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="font-display text-balance text-[2rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-[2.4rem] lg:text-[2.75rem]">
                 Leadership Behind 360<span className="text-emerald-bright">.</span>Invo
               </h2>
             </Reveal>
 
             {(founder.name || founder.designation) && (
               <Reveal delay={0.08}>
-                <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <div className="mt-7 border-l-2 border-emerald/60 pl-5">
                   {founder.name && (
-                    <span className="font-display text-xl font-semibold tracking-tight text-ink">
+                    <p className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
                       {founder.name}
-                    </span>
+                    </p>
                   )}
                   {founder.designation && (
-                    <span className="font-mono-label text-xs text-emerald-bright">
+                    <p className="font-mono-label mt-1.5 text-[11px] text-emerald-bright">
                       {founder.designation}
-                    </span>
+                      <span className="text-ink-faint"> · 360.Invo</span>
+                    </p>
                   )}
                 </div>
               </Reveal>
             )}
 
-            <Reveal delay={0.1}>
-              <p className="mt-6 text-balance text-base leading-relaxed text-ink-muted lg:text-lg">
+            <Reveal delay={0.12}>
+              <p className="mt-7 max-w-prose text-[1.0625rem] leading-[1.75] text-ink-muted lg:text-lg">
                 {founder.intro}
               </p>
             </Reveal>
 
             {founder.portfolioUrl && (
-              <Reveal delay={0.12}>
+              <Reveal delay={0.16}>
                 <a
                   href={founder.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-emerald-bright"
+                  className="group mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-emerald-bright"
                 >
                   Personal portfolio
                   <ArrowUpRight
@@ -114,14 +114,6 @@ export default function FounderSection() {
                 </a>
               </Reveal>
             )}
-
-            <Reveal delay={0.15}>
-              <div className="mt-8 h-px w-16 bg-emerald/40" aria-hidden="true" />
-              <p className="font-mono-label mt-6 text-xs text-ink-muted">
-                Sense. Connect. Understand.{" "}
-                <span className="text-emerald-bright">Respond.</span>
-              </p>
-            </Reveal>
           </div>
         </div>
       </Container>
