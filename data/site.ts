@@ -54,7 +54,7 @@ export const founder: {
   photoAlt: string;
 } = {
   name: "Muhammad Shafqat Ashraf",
-  designation: "Founder / CEO",
+  designation: "Founder & CEO",
   portfolioUrl: "https://shafqat-ashraf.vercel.app/",
   intro:
     "Building meaningful digital experiences through thoughtful technology, innovation, and a commitment to quality.",

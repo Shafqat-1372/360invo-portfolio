@@ -4,7 +4,7 @@ import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import SignatureFlow from "@/components/SignatureFlow";
-import FounderSection from "@/components/FounderSection";
+import LeadershipSection from "@/components/LeadershipSection";
 import WhyUsSection from "@/components/home/WhyUsSection";
 import CTASection from "@/components/CTASection";
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <FounderSection />
+      <LeadershipSection />
       <section className="relative border-t border-line bg-abyss py-24 lg:py-32">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
