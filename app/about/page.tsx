@@ -4,6 +4,7 @@ import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import SignatureFlow from "@/components/SignatureFlow";
+import FounderSection from "@/components/FounderSection";
 import WhyUsSection from "@/components/home/WhyUsSection";
 import CTASection from "@/components/CTASection";
 
@@ -69,6 +70,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <FounderSection />
       <WhyUsSection />
       <CTASection />
     </>

@@ -9,6 +9,7 @@ import WhyUsSection from "@/components/home/WhyUsSection";
 import TechStackSection from "@/components/home/TechStackSection";
 import IndustriesSection from "@/components/home/IndustriesSection";
 import ProjectsPreviewSection from "@/components/home/ProjectsPreviewSection";
+import FounderNote from "@/components/home/FounderNote";
 import CTASection from "@/components/CTASection";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <TechStackSection />
       <IndustriesSection />
       <ProjectsPreviewSection />
+      <FounderNote />
       <CTASection />
     </>
   );
