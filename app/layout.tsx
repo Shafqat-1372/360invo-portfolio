@@ -110,7 +110,15 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the `js` class to
+    // <html> before React hydrates, so the client className intentionally
+    // differs from the server's. This suppresses the warning for THIS element's
+    // attributes only -- it does not extend to any descendant.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         {/*
           Marks the document as JS-capable before first paint so the scroll-reveal

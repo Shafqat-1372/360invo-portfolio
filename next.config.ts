@@ -16,18 +16,31 @@ import type { NextConfig } from "next";
  * static site with no user input rendered as HTML, that trade is not worth it.
  * Revisit if a third-party script or a server-rendered user-content surface is added.
  */
+const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * React's development build and Turbopack's HMR runtime both require eval()
+ * (for reconstructing cross-environment callstacks and for module replacement).
+ * React never uses eval() in production, so 'unsafe-eval' is granted ONLY in
+ * development and is absent from every production response.
+ */
+const scriptSrc = isDev
+  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+  : "script-src 'self' 'unsafe-inline'";
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  scriptSrc,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
-  "upgrade-insecure-requests",
+  // Would rewrite http://localhost to https:// during local development.
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
