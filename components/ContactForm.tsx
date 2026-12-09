@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { validateContactForm, formatContactMessage, type ContactFormData } from "@/lib/validation";
 import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
 import { WhatsAppIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { cn } from "@/lib/utils";
 
 const projectTypes = [

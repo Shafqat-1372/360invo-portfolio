@@ -42,6 +42,10 @@
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
 
+  /* Tightened radius scale — squarer, hard-edged panels over soft SaaS rounding */
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.875rem;
+
   --animate-drift: drift 18s linear infinite;
   --animate-pulse-slow: pulse-slow 3.2s var(--ease-premium) infinite;
   --animate-flow: flow 2.4s linear infinite;
@@ -97,6 +101,81 @@ body {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Progressive-enhancement reveals
+   ---------------------------------------------------------------------------
+   Content is VISIBLE by default. The hidden state is scoped to `html.js`, which
+   is set by a tiny synchronous script in app/layout.tsx, so:
+     - JS disabled/blocked  -> `.js` never set -> everything renders visible
+     - reduced motion       -> hidden state never applies -> everything visible
+     - JS bundle fails      -> `.reveal-all` safety (set on a 2.5s timer in the
+                               same inline script) force-reveals everything
+   This replaces the previous framer-motion `initial={{opacity:0}}`, which
+   serialised opacity:0 into the server-rendered HTML and made all page content
+   dependent on successful hydration.
+   ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 14px));
+  }
+
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease-premium) var(--reveal-delay, 0s),
+      transform 0.5s var(--ease-premium) var(--reveal-delay, 0s);
+  }
+
+  /* Hero entrance. Runs off the CSS timeline, not hydration. */
+  .hero-in {
+    animation: hero-in 0.5s var(--ease-premium) both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+
+  /* LCP-safe variant: animates transform ONLY, never opacity, so the element
+     paints on the first frame and stays eligible for Largest Contentful Paint.
+     Used for the hero <h1>. */
+  .hero-rise {
+    animation: hero-rise 0.5s var(--ease-premium) both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+
+  /* Re-runs on key change to animate tab/layer swaps without JS-held state. */
+  .swap-in {
+    animation: hero-in 0.35s var(--ease-premium) both;
+  }
+}
+
+/* Safety net: if the JS bundle fails after the inline script ran, reveal
+   everything rather than leaving the page blank. */
+html.reveal-all .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .text-balance {
   text-wrap: balance;
 }
@@ -129,4 +208,64 @@ body {
 .bg-grain {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   background-size: 120px 120px;
+}
+
+/* Hard-edged diagonal corner cut — the primary interface signature */
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
+}
+
+.clip-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+/* Glowing top edge revealed on hover — used on feature/content cards */
+.card-edge {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-emerald-bright), transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-premium);
+}
+
+.group:hover .card-edge {
+  opacity: 1;
+}
+
+/* HUD-style corner brackets framing a feature panel */
+.corner-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-emerald);
+  opacity: 0.5;
+}
+
+.corner-bracket--tl {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-bracket--tr {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bracket--bl {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-bracket--br {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
 }

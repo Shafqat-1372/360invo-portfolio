@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
+import Button from "@/components/Button";
 
 export default function CTASection() {
   return (
@@ -29,19 +28,10 @@ export default function CTASection() {
           </Reveal>
           <Reveal delay={0.16}>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-emerald px-7 py-3.5 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
-              >
-                Start a Project
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-              <Link
-                href="/contact#talk"
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-7 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink-faint hover:bg-white/[0.03]"
-              >
+              <Button href="/contact">Start a Project</Button>
+              <Button href="/contact#talk" variant="secondary" icon={false}>
                 Talk to an Engineer
-              </Link>
+              </Button>
             </div>
           </Reveal>
         </div>

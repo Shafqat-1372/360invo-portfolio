@@ -99,10 +99,28 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        {/*
+          Marks the document as JS-capable before first paint so the scroll-reveal
+          hidden state in globals.css can apply without a flash. Content is visible
+          by default, so if this never runs the page still renders in full.
+          The timer is a safety net: if the main bundle fails to hydrate, reveal
+          everything rather than leaving the page blank.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;d.classList.add('js');" +
+              "setTimeout(function(){d.classList.add('reveal-all')},2500);",
+          }}
+        />
+      </head>
       <body className="font-body antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
         />
         <MotionProvider>
           <a

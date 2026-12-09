@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
@@ -75,19 +74,16 @@ export default function IoTArchitectureSection() {
               <span className="font-mono-label text-xs text-emerald-bright">
                 Layer {architectureLayers[active].number}
               </span>
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              >
+              {/* `key` remounts on tab change, restarting the CSS animation.
+                  CSS-driven so the panel is never server-rendered invisible. */}
+              <div key={active} className="swap-in">
                 <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight text-ink lg:text-3xl">
                   {architectureLayers[active].title}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-ink-muted lg:text-lg">
                   {architectureLayers[active].description}
                 </p>
-              </motion.div>
+              </div>
 
               <div className="mt-8 flex gap-1.5" aria-hidden="true">
                 {architectureLayers.map((_, i) => (

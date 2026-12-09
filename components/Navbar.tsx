@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/data/nav";
+import Button from "@/components/Button";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -97,13 +98,9 @@ export default function Navbar() {
             </nav>
 
             <div className="hidden lg:block">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-1.5 rounded-full bg-emerald px-5 py-2.5 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
-              >
+              <Button href="/contact" size="md">
                 Start a Project
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </Button>
             </div>
 
             <button
@@ -152,13 +149,9 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <Link
-                  href="/contact"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-4 text-base font-semibold text-abyss"
-                >
+                <Button href="/contact" className="w-full py-4 text-base">
                   Start a Project
-                  <ArrowUpRight className="h-5 w-5" />
-                </Link>
+                </Button>
               </motion.div>
             </div>
           </motion.div>
