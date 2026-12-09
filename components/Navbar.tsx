@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -16,10 +16,17 @@ export default function Navbar() {
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Where focus was before the dialog opened, so it can be restored on close.
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setOpen(false);
   }
+
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,6 +39,67 @@ export default function Navbar() {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  /**
+   * Modal dialog behaviour for the mobile menu (WCAG 2.2 AA):
+   *  - SC 2.1.2 No Keyboard Trap  -> Escape closes; Tab cycles inside only
+   *  - SC 2.4.3 Focus Order       -> focus enters the dialog, returns to the
+   *                                  toggle on close
+   *  - SC 4.1.2 Name, Role, Value -> role="dialog" + aria-modal on the overlay
+   */
+  useEffect(() => {
+    if (!open) return;
+
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+
+    const dialog = dialogRef.current;
+    // Captured for the cleanup closure; the ref itself may have changed by then.
+    const toggle = toggleRef.current;
+    const FOCUSABLE =
+      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    // Move focus into the dialog so assistive tech follows the context change.
+    const first = dialog?.querySelector<HTMLElement>(FOCUSABLE);
+    (first ?? dialog)?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      // Trap: the toggle stays reachable so the menu can always be closed.
+      const nodes = [
+        ...(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []),
+        ...(toggle ? [toggle] : []),
+      ].filter((el) => el.offsetParent !== null || el === toggle);
+
+      if (nodes.length === 0) return;
+
+      const firstNode = nodes[0];
+      const lastNode = nodes[nodes.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && active === firstNode) {
+        event.preventDefault();
+        lastNode.focus();
+      } else if (!event.shiftKey && active === lastNode) {
+        event.preventDefault();
+        firstNode.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      // Restore focus to whatever opened the dialog.
+      const target = restoreFocusRef.current ?? toggle;
+      if (target?.isConnected) target.focus();
     };
   }, [open]);
 
@@ -104,10 +172,12 @@ export default function Navbar() {
             </div>
 
             <button
+              ref={toggleRef}
               type="button"
               onClick={() => setOpen((v) => !v)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink lg:hidden"
               aria-expanded={open}
+              aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -119,11 +189,17 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={dialogRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-0 z-40 bg-abyss/98 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 top-0 z-40 bg-abyss/98 backdrop-blur-xl focus:outline-none lg:hidden"
           >
             <div className="flex h-full flex-col px-6 pb-10 pt-28">
               <nav className="flex flex-1 flex-col justify-center gap-2" aria-label="Mobile">
@@ -136,6 +212,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
+                      onClick={closeMenu}
                       className="font-display flex items-center justify-between border-b border-line py-4 text-3xl font-semibold text-ink"
                     >
                       {link.label}

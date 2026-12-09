@@ -9,7 +9,11 @@
   --color-line-strong: rgba(200, 210, 226, 0.14);
   --color-ink: #f2f3f5;
   --color-ink-muted: #9a9fab;
-  --color-ink-faint: #64686f;
+  /* WCAG 2.2 AA (SC 1.4.3). Was #64686f, which scored 3.23-3.60:1 against the
+     four surface tokens and failed AA for text under 18px -- 16 of its 26 uses
+     are <=14px. #8b8f99 scores 5.58:1 (navy-soft) to 6.22:1 (abyss) while
+     staying clearly below ink-muted, so the tonal hierarchy is preserved. */
+  --color-ink-faint: #8b8f99;
   --color-emerald: #0ea472;
   --color-emerald-bright: #22b981;
   --color-teal: #1fa9c9;
@@ -72,6 +76,10 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-abyss);
+  /* WCAG 2.2 AA (SC 2.4.11 Focus Not Obscured). The header is position:fixed,
+     so without this an element scrolled to via keyboard traversal or an in-page
+     anchor can land underneath it. Clears the tallest header state. */
+  scroll-padding-top: 6rem;
 }
 
 body {

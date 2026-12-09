@@ -47,12 +47,15 @@ export function mailtoHref(to: string, subject?: string, body?: string) {
 export const founder: {
   name: string | null;
   designation: string | null;
+  /** Personal site, kept separate from company contact details. */
+  portfolioUrl: string | null;
   intro: string;
   photo: string;
   photoAlt: string;
 } = {
   name: "Muhammad Shafqat Ashraf",
   designation: "Founder / CEO",
+  portfolioUrl: "https://shafqat-ashraf.vercel.app/",
   intro:
     "Building meaningful digital experiences through thoughtful technology, innovation, and a commitment to quality.",
   photo: "/founder.jpg",

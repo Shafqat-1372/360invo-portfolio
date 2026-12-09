@@ -42,7 +42,7 @@ export default function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.15} id="talk" className="scroll-mt-32">
+            <Reveal delay={0.15} id="talk">
               <div className="mt-10 rounded-3xl border border-line-strong bg-navy-elevated p-7">
                 <span className="font-mono-label text-xs text-ink-faint">
                   Direct Contact

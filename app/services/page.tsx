@@ -28,7 +28,7 @@ export default function ServicesPage() {
               <div
                 key={service.slug}
                 id={service.slug}
-                className="grid scroll-mt-32 grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16"
+                className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16"
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <Reveal>

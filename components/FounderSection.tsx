@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
@@ -95,6 +96,24 @@ export default function FounderSection() {
                 {founder.intro}
               </p>
             </Reveal>
+
+            {founder.portfolioUrl && (
+              <Reveal delay={0.12}>
+                <a
+                  href={founder.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-emerald-bright"
+                >
+                  Personal portfolio
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </Reveal>
+            )}
 
             <Reveal delay={0.15}>
               <div className="mt-8 h-px w-16 bg-emerald/40" aria-hidden="true" />
