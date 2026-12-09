@@ -60,7 +60,7 @@ export default function LeadershipSection() {
           className={cn(
             "mt-14 lg:mt-16",
             single
-              ? "mx-auto max-w-3xl"
+              ? "mx-auto max-w-4xl"
               : count <= 3
                 ? "mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2"
                 : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4",

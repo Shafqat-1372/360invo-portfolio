@@ -42,7 +42,10 @@ export default function LeadershipCard({
           // against the card surface.
           "relative shrink-0 overflow-hidden bg-navy-soft",
           wide
-            ? "aspect-[4/5] border-b border-line-strong sm:w-[260px] sm:border-b-0 sm:border-r lg:w-[300px]"
+            // Stacked on mobile at a fixed 4:5; from `sm` the column stretches
+            // to the card height so the portrait and the text end flush and no
+            // gap opens beneath the image.
+            ? "aspect-[4/5] border-b border-line-strong sm:aspect-auto sm:w-[280px] sm:self-stretch sm:border-b-0 sm:border-r lg:w-[320px]"
             : "aspect-[4/5] w-full border-b border-line-strong",
         )}
       >

@@ -5,6 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import SignatureFlow from "@/components/SignatureFlow";
 import LeadershipSection from "@/components/LeadershipSection";
+import EngineeringVision from "@/components/EngineeringVision";
 import WhyUsSection from "@/components/home/WhyUsSection";
 import CTASection from "@/components/CTASection";
 
@@ -35,6 +36,7 @@ export default function AboutPage() {
       </section>
 
       <LeadershipSection />
+      <EngineeringVision />
       <section className="relative border-t border-line bg-abyss py-24 lg:py-32">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
