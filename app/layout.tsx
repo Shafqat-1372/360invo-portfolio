@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import GrainOverlay from "@/components/GrainOverlay";
-import { siteConfig } from "@/data/site";
+import { siteConfig, founder } from "@/data/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -95,6 +95,18 @@ export default function RootLayout({
       telephone: siteConfig.phone,
       contactType: "customer service",
     },
+    // Only emitted once the identity is confirmed in data/site.ts. No
+    // credentials, employers or qualifications are asserted here.
+    ...(founder.name
+      ? {
+          founder: {
+            "@type": "Person",
+            name: founder.name,
+            ...(founder.designation ? { jobTitle: founder.designation } : {}),
+            image: `${siteUrl}${founder.photo}`,
+          },
+        }
+      : {}),
   };
 
   return (
