@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
@@ -9,11 +10,12 @@ import EngineeringVision from "@/components/EngineeringVision";
 import WhyUsSection from "@/components/home/WhyUsSection";
 import CTASection from "@/components/CTASection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About — Technology & Product Engineering Company",
   description:
     "360.Invo is a technology and product engineering company focused on Embedded Systems, IoT, Mobile Applications, Edge AI, TinyML, and Product Engineering.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

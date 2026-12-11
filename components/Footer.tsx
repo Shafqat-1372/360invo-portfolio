@@ -3,7 +3,7 @@ import Image from "next/image";
 import { X, Mail } from "lucide-react";
 import Container from "@/components/Container";
 import { LinkedInIcon, GitHubIcon, WhatsAppIcon } from "@/components/icons";
-import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
+import { siteConfig, gmailComposeHref, whatsappHref, socialProfiles } from "@/data/site";
 
 const footerNav = [
   {
@@ -24,11 +24,17 @@ const footerNav = [
   },
 ];
 
-const social = [
-  { label: "LinkedIn", href: "#", icon: LinkedInIcon },
-  { label: "GitHub", href: "#", icon: GitHubIcon },
-  { label: "Twitter / X", href: "#", icon: X },
-];
+// Icons are matched to the confirmed profiles in data/site.ts. An entry with
+// no URL is dropped entirely rather than rendered as a dead "#" link.
+const socialIcons: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+  LinkedIn: LinkedInIcon,
+  GitHub: GitHubIcon,
+  "Twitter / X": X,
+};
+
+const social = socialProfiles
+  .filter((s): s is { label: string; href: string } => Boolean(s.href))
+  .map((s) => ({ ...s, icon: socialIcons[s.label] }));
 
 export default function Footer() {
   return (
@@ -49,11 +55,13 @@ export default function Footer() {
               Engineering Intelligent Solutions for a Connected World.
             </p>
             <div className="mt-6 flex items-center gap-3">
-              {social.map((s) => (
+              {social.length > 0 && social.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
-                  aria-label={s.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`360.Invo on ${s.label}`}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink-muted transition-colors hover:border-emerald hover:text-emerald-bright"
                 >
                   <s.icon className="h-4 w-4" />

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import CTASection from "@/components/CTASection";
 import InsightsGrid from "@/components/InsightsGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights — Embedded Systems, IoT & Edge AI Articles",
   description:
     "Technical articles on embedded systems, IoT, Edge AI, TinyML, machine learning, mobile technology, and product engineering.",
-};
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (

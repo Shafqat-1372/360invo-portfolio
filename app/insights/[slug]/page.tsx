@@ -8,6 +8,7 @@ import Eyebrow from "@/components/Eyebrow";
 import CTASection from "@/components/CTASection";
 import { blogPosts } from "@/data/blog";
 import { getReadingTime } from "@/lib/reading-time";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -21,10 +22,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-  };
+    path: `/insights/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function ArticlePage({

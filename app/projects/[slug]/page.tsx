@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
 import CTASection from "@/components/CTASection";
 import { projects, type Project } from "@/data/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 const categoryIcon: Record<Project["category"], typeof Cpu> = {
   "Embedded Product": Cpu,
@@ -31,10 +32,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.title} — Case Study`,
     description: project.summary,
-  };
+    path: `/projects/${slug}`,
+    type: "article",
+  });
 }
 
 const sections = [

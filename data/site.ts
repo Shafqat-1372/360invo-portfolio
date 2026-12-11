@@ -62,3 +62,25 @@ export const founder: {
   // Fallback only — once `name` is set the components derive alt text from it.
   photoAlt: "Portrait of the founder of 360.Invo",
 };
+
+/**
+ * Public profiles for 360.Invo.
+ *
+ * ⚠️ EDIT ME — each href is null until a real profile URL is confirmed.
+ * A null entry renders no icon at all, so the footer never shows a dead link,
+ * and the URL is omitted from the Organization `sameAs` list. Filling one in
+ * makes the icon appear and feeds the structured data automatically.
+ *
+ * `sameAs` is how search engines tie this site to your other profiles, which
+ * is a meaningful signal for brand-name searches.
+ */
+export const socialProfiles: { label: string; href: string | null }[] = [
+  { label: "LinkedIn", href: null },
+  { label: "GitHub", href: null },
+  { label: "Twitter / X", href: null },
+];
+
+/** Only the confirmed profile URLs, for Organization.sameAs. */
+export const sameAs = socialProfiles
+  .map((s) => s.href)
+  .filter((href): href is string => Boolean(href));

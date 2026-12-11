@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
 import { technologies } from "@/data/technologies";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Technologies — Embedded, IoT, AI/ML & Mobile Stack",
   description:
     "The technology stack behind 360.Invo's engineering work: embedded systems, IoT connectivity, AI/ML, and mobile development tools and platforms.",
-};
+  path: "/technologies",
+});
 
 export default function TechnologiesPage() {
   return (

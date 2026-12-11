@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import GrainOverlay from "@/components/GrainOverlay";
-import { siteConfig, founder } from "@/data/site";
+import { siteConfig, founder, sameAs } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 
 const inter = Inter({
@@ -30,6 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: {
     default: "360.Invo — Engineering Intelligent Solutions for a Connected World",
     template: "%s | 360.Invo",
@@ -74,9 +75,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Declares the site itself as an entity, distinct from the organization.
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "360.Invo",
+    url: siteUrl,
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
     name: "360.Invo",
     url: siteUrl,
     logo: `${siteUrl}/logo.jpg`,
@@ -93,6 +104,8 @@ export default function RootLayout({
     },
     // Only emitted once the identity is confirmed in data/site.ts. No
     // credentials, employers or qualifications are asserted here.
+    // Ties this site to its other public profiles — a brand-search signal.
+    ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(founder.name
       ? {
           founder: {
@@ -135,7 +148,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify([organizationSchema, websiteSchema]).replace(
+              /</g,
+              "\\u003c",
+            ),
           }}
         />
         <MotionProvider>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -6,11 +7,12 @@ import ServiceVisual from "@/components/ServiceVisual";
 import CTASection from "@/components/CTASection";
 import { services } from "@/data/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services — Embedded Systems, IoT, Mobile, Edge AI & TinyML",
   description:
     "Explore 360.Invo's engineering services: embedded systems and firmware, IoT devices, mobile application development, Edge AI, TinyML, and product prototyping.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import CTASection from "@/components/CTASection";
 import ProjectsGrid from "@/components/ProjectsGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects — Engineering Case Studies",
   description:
     "Concept engineering projects across embedded systems, IoT devices, Edge AI, TinyML, mobile IoT, and connected products.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

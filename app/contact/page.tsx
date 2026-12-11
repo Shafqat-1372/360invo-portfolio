@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Mail } from "lucide-react";
 import Container from "@/components/Container";
 import Eyebrow from "@/components/Eyebrow";
@@ -6,11 +7,12 @@ import ContactForm from "@/components/ContactForm";
 import { WhatsAppIcon } from "@/components/icons";
 import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact — Start a Project",
   description:
     "Start a conversation with 360.Invo about an embedded system, IoT product, mobile application, or Edge AI solution.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
