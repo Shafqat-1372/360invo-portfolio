@@ -9,7 +9,7 @@ export default function ServicesSection() {
       <Container>
         <SectionHeading
           eyebrow="What We Engineer"
-          title="Six Disciplines. One Connected System."
+          title="Seven Disciplines. One Connected System."
           description="Every product we build draws on the same integrated set of engineering capabilities — combined differently depending on what the problem requires."
         />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">

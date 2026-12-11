@@ -36,8 +36,15 @@ export const metadata: Metadata = {
     template: "%s | 360.Invo",
   },
   description:
-    "360.Invo is a technology and product engineering company specializing in embedded systems, IoT devices, mobile applications, Edge AI, and TinyML — engineering practical, reliable, intelligent products.",
+    "360.Invo is a technology and engineering solutions company. We bring embedded engineering, electronics, IoT, software, mobile, AI and Edge AI together to build intelligent, connected and purpose-driven systems.",
   keywords: [
+    "Technology and Engineering Solutions Company",
+    "Embedded Engineering Services",
+    "Custom Software Engineering",
+    "IoT Development Solutions",
+    "AI and Machine Learning Solutions",
+    "Edge AI Development",
+    "Product Development and Prototyping",
     "Embedded Systems Development",
     "Embedded Systems Company",
     "IoT Development",
@@ -57,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "360.Invo — Engineering Intelligent Solutions for a Connected World",
     description:
-      "Embedded Systems, IoT, Mobile Applications, Edge AI, and TinyML — engineered as one connected system.",
+      "Embedded engineering, IoT, software, mobile, AI and Edge AI — engineered as one connected system.",
     url: siteUrl,
     siteName: "360.Invo",
     type: "website",
@@ -66,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "360.Invo — Engineering Intelligent Solutions for a Connected World",
     description:
-      "Embedded Systems, IoT, Mobile Applications, Edge AI, and TinyML — engineered as one connected system.",
+      "Embedded engineering, IoT, software, mobile, AI and Edge AI — engineered as one connected system.",
   },
 };
 

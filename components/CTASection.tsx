@@ -21,16 +21,16 @@ export default function CTASection() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-6 text-balance text-base leading-relaxed text-ink-muted lg:text-lg">
-              Whether you are exploring a new product, developing an IoT solution,
-              building an embedded system, or bringing AI to the edge, let&apos;s discuss
-              what we can build together.
+              Engage us for a single engineering discipline or for integrated product
+              development — from embedded and electronics through to software, mobile
+              and applied intelligence.
             </p>
           </Reveal>
           <Reveal delay={0.16}>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href="/contact">Start a Project</Button>
+              <Button href="/contact">Discuss Your Project</Button>
               <Button href="/contact#talk" variant="secondary" icon={false}>
-                Talk to an Engineer
+                Request a Technical Consultation
               </Button>
             </div>
           </Reveal>

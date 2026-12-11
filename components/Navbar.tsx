@@ -205,7 +205,7 @@ export default function Navbar() {
 
             <div className="hidden lg:block">
               <Button href="/contact" size="md">
-                Start a Project
+                Discuss Your Project
               </Button>
             </div>
 
@@ -274,7 +274,7 @@ export default function Navbar() {
                 transition={{ delay: 0.3 }}
               >
                 <Button href="/contact" className="w-full py-4 text-base">
-                  Start a Project
+                  Discuss Your Project
                 </Button>
               </motion.div>
             </div>

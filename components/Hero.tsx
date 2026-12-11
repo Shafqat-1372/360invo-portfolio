@@ -40,17 +40,18 @@ export default function Hero() {
             style={{ "--hero-delay": "0.12s" } as React.CSSProperties}
             className="hero-in mt-7 max-w-2xl text-balance text-base leading-relaxed text-ink-muted lg:text-lg"
           >
-            We engineer embedded systems, IoT devices, mobile applications, Edge AI, and
-            TinyML solutions that connect the physical and digital worlds.
+            From embedded systems and IoT to software engineering, AI and intelligent
+            connected products, we bring technology disciplines together to solve
+            real-world engineering challenges.
           </p>
 
           <div
             style={{ "--hero-delay": "0.18s" } as React.CSSProperties}
             className="hero-in mt-10 flex flex-col items-center gap-4 sm:flex-row"
           >
-            <Button href="/contact">Start a Project</Button>
+            <Button href="/contact">Discuss Your Project</Button>
             <Button href="/services" variant="secondary" icon={false}>
-              Explore Our Expertise
+              Explore Our Services
               <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
             </Button>
           </div>

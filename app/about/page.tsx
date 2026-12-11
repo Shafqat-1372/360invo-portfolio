@@ -11,9 +11,9 @@ import WhyUsSection from "@/components/home/WhyUsSection";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About — Technology & Product Engineering Company",
+  title: "About — Technology & Engineering Solutions Company",
   description:
-    "360.Invo is a technology and product engineering company focused on Embedded Systems, IoT, Mobile Applications, Edge AI, TinyML, and Product Engineering.",
+    "360.Invo is a multidisciplinary technology and engineering solutions company, bringing embedded engineering, IoT, software, mobile, AI and Edge AI together to build intelligent connected systems.",
   path: "/about",
 });
 

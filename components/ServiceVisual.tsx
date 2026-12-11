@@ -125,36 +125,6 @@ function EdgeAIVisual() {
   );
 }
 
-function TinyMLVisual() {
-  const steps = [
-    { x: 24, label: "S" },
-    { x: 68, label: "M" },
-    { x: 112, label: "ML" },
-    { x: 156, label: "D" },
-  ];
-  return (
-    <svg viewBox="0 0 200 140" className="h-full w-full" aria-hidden="true">
-      <line x1="24" y1="70" x2="176" y2="70" stroke="var(--color-line-strong)" strokeWidth="0.8" />
-      {steps.map((s, i) => (
-        <g key={i}>
-          <rect x={s.x - 16} y={54} width="32" height="32" rx="6" fill="var(--color-navy-soft)" stroke={i === 2 ? "var(--color-emerald)" : "var(--color-line-strong)"} strokeWidth="1.1" />
-          <text x={s.x} y={74} textAnchor="middle" fontSize="10" fill="var(--color-ink-muted)" fontFamily="var(--font-mono)">
-            {s.label}
-          </text>
-        </g>
-      ))}
-      <motion.circle
-        r="2.6"
-        fill="var(--color-emerald-bright)"
-        initial={{ cx: 24 }}
-        animate={{ cx: [24, 68, 112, 156] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-        cy={70}
-      />
-    </svg>
-  );
-}
-
 function PrototypingVisual() {
   return (
     <svg viewBox="0 0 200 140" className="h-full w-full" aria-hidden="true">
@@ -173,12 +143,97 @@ function PrototypingVisual() {
   );
 }
 
+function SoftwareVisual() {
+  return (
+    <svg viewBox="0 0 200 140" className="h-full w-full" aria-hidden="true">
+      {/* client surface */}
+      <rect x="14" y="26" width="58" height="42" rx="4" fill="var(--color-navy-soft)" stroke="var(--color-line-strong)" strokeWidth="1.1" />
+      <rect x="20" y="33" width="26" height="3.5" rx="1.5" fill="var(--color-emerald)" fillOpacity="0.45" />
+      <rect x="20" y="41" width="40" height="2.5" rx="1.2" fill="var(--color-line-strong)" />
+      <rect x="20" y="47" width="34" height="2.5" rx="1.2" fill="var(--color-line-strong)" />
+      <rect x="20" y="55" width="18" height="7" rx="2" fill="var(--color-emerald)" fillOpacity="0.25" stroke="var(--color-emerald)" strokeWidth="0.6" />
+
+      {/* API layer */}
+      <rect x="86" y="46" width="30" height="30" rx="4" fill="var(--color-navy)" stroke="var(--color-teal)" strokeWidth="1" />
+      <text x="101" y="64" textAnchor="middle" fill="var(--color-teal)" fontSize="9" fontFamily="monospace">API</text>
+
+      {/* services */}
+      <rect x="130" y="18" width="52" height="24" rx="4" fill="var(--color-navy-soft)" stroke="var(--color-line-strong)" strokeWidth="0.9" />
+      <rect x="130" y="52" width="52" height="24" rx="4" fill="var(--color-navy-soft)" stroke="var(--color-line-strong)" strokeWidth="0.9" />
+      <rect x="130" y="86" width="52" height="24" rx="4" fill="var(--color-navy-soft)" stroke="var(--color-line-strong)" strokeWidth="0.9" />
+      <circle cx="140" cy="30" r="3" fill="var(--color-emerald-bright)" />
+      <circle cx="140" cy="64" r="3" fill="var(--color-teal)" />
+      <circle cx="140" cy="98" r="3" fill="var(--color-emerald)" />
+
+      {/* request flow */}
+      <path d="M72 50 L86 58" stroke="var(--color-line-strong)" strokeWidth="0.9" />
+      <path d="M116 58 L130 30 M116 60 L130 64 M116 62 L130 98" stroke="var(--color-line-strong)" strokeWidth="0.8" />
+      <motion.circle
+        r="2.4"
+        fill="var(--color-emerald-bright)"
+        initial={{ cx: 72, cy: 50, opacity: 0 }}
+        animate={{ cx: [72, 101, 140], cy: [50, 60, 64], opacity: [0, 1, 0] }}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+    </svg>
+  );
+}
+
+function AIMLVisual() {
+  const input = [34, 58, 82, 106];
+  const hidden = [40, 70, 100];
+  return (
+    <svg viewBox="0 0 200 140" className="h-full w-full" aria-hidden="true">
+      {/* connections */}
+      {input.map((y, i) =>
+        hidden.map((hy, j) => (
+          <line
+            key={`a${i}-${j}`}
+            x1={48} y1={y} x2={100} y2={hy}
+            stroke="var(--color-line-strong)" strokeWidth="0.5"
+          />
+        )),
+      )}
+      {hidden.map((hy, j) => (
+        <line key={`b${j}`} x1={100} y1={hy} x2={152} y2={70} stroke="var(--color-line-strong)" strokeWidth="0.5" />
+      ))}
+
+      {/* input layer */}
+      {input.map((y, i) => (
+        <circle key={`i${i}`} cx={48} cy={y} r={5} fill="var(--color-navy-soft)" stroke="var(--color-teal)" strokeWidth="0.9" />
+      ))}
+
+      {/* hidden layer — pulses to suggest inference, not decoration */}
+      {hidden.map((y, j) => (
+        <motion.circle
+          key={`h${j}`}
+          cx={100} cy={y} r={6}
+          fill="var(--color-navy)" stroke="var(--color-emerald)" strokeWidth="1"
+          initial={{ opacity: 0.55 }}
+          animate={{ opacity: [0.55, 1, 0.55] }}
+          transition={{ duration: 2, repeat: Infinity, delay: j * 0.35, ease: "easeInOut" }}
+        />
+      ))}
+
+      {/* output */}
+      <circle cx={152} cy={70} r={8} fill="var(--color-navy)" stroke="var(--color-emerald-bright)" strokeWidth="1.3" />
+      <circle cx={152} cy={70} r={3} fill="var(--color-emerald-bright)" />
+
+      <rect x="26" y="112" width="44" height="12" rx="3" fill="var(--color-navy-soft)" stroke="var(--color-line)" strokeWidth="0.6" />
+      <text x="48" y="120.5" textAnchor="middle" fill="var(--color-ink-faint)" fontSize="7" fontFamily="monospace">DATA</text>
+      <rect x="130" y="112" width="44" height="12" rx="3" fill="var(--color-navy-soft)" stroke="var(--color-line)" strokeWidth="0.6" />
+      <text x="152" y="120.5" textAnchor="middle" fill="var(--color-ink-faint)" fontSize="7" fontFamily="monospace">DECISION</text>
+    </svg>
+  );
+}
+
 const visuals: Record<Service["visual"], () => React.ReactElement> = {
   embedded: EmbeddedVisual,
   iot: IoTVisual,
+  software: SoftwareVisual,
   mobile: MobileVisual,
+  aiml: AIMLVisual,
   edgeai: EdgeAIVisual,
-  tinyml: TinyMLVisual,
   prototyping: PrototypingVisual,
 };
 

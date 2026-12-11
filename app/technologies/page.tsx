@@ -7,9 +7,9 @@ import CTASection from "@/components/CTASection";
 import { technologies } from "@/data/technologies";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Technologies — Embedded, IoT, AI/ML & Mobile Stack",
+  title: "Technologies — Embedded, IoT, Software, AI/ML & Mobile",
   description:
-    "The technology stack behind 360.Invo's engineering work: embedded systems, IoT connectivity, AI/ML, and mobile development tools and platforms.",
+    "The technology stack behind 360.Invo's engineering work across embedded systems, IoT connectivity, software, AI and machine learning, and mobile development.",
   path: "/technologies",
 });
 

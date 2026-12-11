@@ -10,7 +10,7 @@ export default function ProcessSection() {
         <SectionHeading
           eyebrow="Our Engineering Approach"
           title="From Idea to Intelligent Product"
-          description="A structured path from concept to a reliable, real-world technology product."
+          description="A structured path from concept to a reliable, real-world technology product. Engage the full sequence for integrated product development, or bring us in for a single stage."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line-strong bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">

@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/icons";
 import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact — Start a Project",
+  title: "Contact — Discuss Your Engineering Project",
   description:
     "Start a conversation with 360.Invo about an embedded system, IoT product, mobile application, or Edge AI solution.",
   path: "/contact",

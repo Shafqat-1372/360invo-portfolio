@@ -5,12 +5,13 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import ServiceVisual from "@/components/ServiceVisual";
 import CTASection from "@/components/CTASection";
+import Button from "@/components/Button";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services — Embedded Systems, IoT, Mobile, Edge AI & TinyML",
+  title: "Engineering Services — Embedded, IoT, Software, Mobile & AI",
   description:
-    "Explore 360.Invo's engineering services: embedded systems and firmware, IoT devices, mobile application development, Edge AI, TinyML, and product prototyping.",
+    "Seven engineering divisions from 360.Invo: embedded engineering, IoT, software engineering, mobile applications, AI and machine learning, Edge AI, and product prototyping.",
   path: "/services",
 });
 
@@ -19,8 +20,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="What We Engineer"
-        title="Engineering Capabilities Built to Work as One System"
-        description="Six disciplines, applied together — hardware, firmware, software, connectivity, and intelligence engineered as a single, connected product."
+        title="Seven Engineering Divisions, Built to Work as One System"
+        description="Hardware, firmware, connectivity, software and intelligence — engineered together when a product needs all of them, or engaged individually when it needs one."
       />
 
       <section className="relative bg-abyss py-24 lg:py-32">
@@ -49,7 +50,50 @@ export default function ServicesPage() {
                     </p>
                   </Reveal>
                   <Reveal delay={0.15}>
-                    <div className="mt-7 flex flex-wrap gap-2">
+                    <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2">
+                      <div>
+                        <h3 className="font-mono-label text-xs text-emerald-bright">
+                          Problems It Addresses
+                        </h3>
+                        <ul className="mt-4 flex flex-col gap-2.5">
+                          {service.problems.map((problem) => (
+                            <li
+                              key={problem}
+                              className="flex gap-2.5 text-sm leading-relaxed text-ink-muted"
+                            >
+                              <span
+                                className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-emerald"
+                                aria-hidden="true"
+                              />
+                              {problem}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="font-mono-label text-xs text-ink-faint">
+                          Where It Applies
+                        </h3>
+                        <ul className="mt-4 flex flex-col gap-2.5">
+                          {service.applications.map((application) => (
+                            <li
+                              key={application}
+                              className="flex gap-2.5 text-sm leading-relaxed text-ink-muted"
+                            >
+                              <span
+                                className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-teal"
+                                aria-hidden="true"
+                              />
+                              {application}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </Reveal>
+
+                  <Reveal delay={0.2}>
+                    <div className="mt-8 flex flex-wrap gap-2">
                       {service.capabilities.map((cap) => (
                         <span
                           key={cap}
@@ -59,6 +103,17 @@ export default function ServicesPage() {
                         </span>
                       ))}
                     </div>
+                  </Reveal>
+
+                  <Reveal delay={0.25}>
+                    <Button
+                      href={`/contact?service=${service.slug}`}
+                      variant="secondary"
+                      size="md"
+                      className="mt-8"
+                    >
+                      Discuss a {service.title} Project
+                    </Button>
                   </Reveal>
                 </div>
 
