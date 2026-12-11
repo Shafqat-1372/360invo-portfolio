@@ -75,6 +75,11 @@ export const metadata: Metadata = {
     description:
       "Embedded engineering, IoT, software, mobile, AI and Edge AI — engineered as one connected system.",
   },
+  // Google Search Console ownership verification. Not a secret — the token is
+  // published in the page head by design.
+  verification: {
+    google: "kJbFfzK83iAFuQ3bkOxwxB0PDvaMaGt6shfV9J2PPK0",
+  },
 };
 
 export default function RootLayout({
