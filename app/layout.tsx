@@ -67,9 +67,6 @@ export const metadata: Metadata = {
     description:
       "Embedded Systems, IoT, Mobile Applications, Edge AI, and TinyML — engineered as one connected system.",
   },
-  icons: {
-    icon: "/logo.jpg",
-  },
 };
 
 export default function RootLayout({
