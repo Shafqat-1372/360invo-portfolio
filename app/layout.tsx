@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import GrainOverlay from "@/components/GrainOverlay";
 import { siteConfig, founder } from "@/data/site";
+import { siteUrl } from "@/lib/site-url";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,8 +27,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
   weight: ["400", "500"],
 });
-
-const siteUrl = "https://360invo.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
