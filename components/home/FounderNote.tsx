@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { founder } from "@/data/site";
-import founderPhoto from "@/public/founder.jpg";
 
 /**
  * Compact leadership note for the homepage.
@@ -20,17 +19,19 @@ export default function FounderNote() {
     <section className="relative border-t border-line bg-navy py-20 lg:py-24">
       <Container>
         <Reveal>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-7 text-center sm:flex-row sm:items-center sm:gap-8 sm:text-left">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-1 ring-line-strong sm:h-28 sm:w-28">
-              <Image
-                src={founderPhoto}
-                alt={`${founder.name}, ${founder.designation ?? "360.Invo"} — portrait`}
-                placeholder="blur"
-                fill
-                sizes="(min-width: 640px) 112px, 96px"
-                className="object-cover object-top"
-              />
-            </div>
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-7 text-center sm:gap-8 sm:text-left">
+            {founder.photo && (
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-1 ring-line-strong sm:h-28 sm:w-28">
+                <Image
+                  src={founder.photo}
+                  alt={`${founder.name}, ${founder.designation ?? "360.Invo"} — portrait`}
+                  placeholder="blur"
+                  fill
+                  sizes="(min-width: 640px) 112px, 96px"
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
 
             <div>
               <p className="text-balance text-base leading-relaxed text-ink lg:text-lg">

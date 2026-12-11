@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import founderPhoto from "@/public/founder.jpg";
 import { founder } from "@/data/site";
 
 export type LeadershipProfile = {
@@ -20,8 +19,13 @@ export type LeadershipProfile = {
    * supplied text -- these are extracted, never inferred or embellished.
    */
   focusAreas?: string[];
-  photo: StaticImageData;
-  photoAlt: string;
+  /**
+   * Portrait. Optional: when absent the card renders text-only, so a profile
+   * can be published without a photograph. Restore by re-adding the asset and
+   * the `photo`/`photoAlt` fields below.
+   */
+  photo?: StaticImageData;
+  photoAlt?: string;
   /** Personal site, kept separate from company contact details. */
   portfolioUrl?: string | null;
   /** Rendered only when supplied, and only if genuinely attributable. */
@@ -90,8 +94,7 @@ export const leadership: LeadershipProfile[] =
             "Connected Digital Ecosystems",
             "Digital Engineering",
           ],
-          photo: founderPhoto,
-          photoAlt: `${founder.name}, ${founder.designation} of 360.Invo — portrait`,
+          // Portrait temporarily withdrawn at the owner's request.
           portfolioUrl: founder.portfolioUrl,
         },
       ]

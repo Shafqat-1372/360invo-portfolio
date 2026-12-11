@@ -35,39 +35,41 @@ export default function LeadershipCard({
           cards elsewhere on the site. */}
       <span className="card-edge z-10" aria-hidden="true" />
 
-      <div
-        className={cn(
-          // The hairline gives the clean separation between photograph and
-          // information, and stops the light studio backdrop hard-edging
-          // against the card surface.
-          "media-zoom relative shrink-0 overflow-hidden bg-navy-soft",
-          wide
-            // Stacked on mobile at a fixed 4:5; from `sm` the column stretches
-            // to the card height so the portrait and the text end flush and no
-            // gap opens beneath the image.
-            ? "aspect-[4/5] border-b border-line-strong sm:aspect-auto sm:w-[280px] sm:self-stretch sm:border-b-0 sm:border-r lg:w-[320px]"
-            : "aspect-[4/5] w-full border-b border-line-strong",
-        )}
-      >
-        <Image
-          src={profile.photo}
-          alt={profile.photoAlt}
-          placeholder="blur"
-          fill
-          sizes={
-            wide
-              ? "(min-width: 1024px) 300px, (min-width: 640px) 260px, 100vw"
-              : "(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
-          }
-          className="object-cover object-top"
-        />
-        {/* Eases the studio backdrop into the card surface. Confined to the
-            lower edge; the subject is untouched. */}
+      {profile.photo && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-navy-elevated/70 to-transparent"
-          aria-hidden="true"
-        />
-      </div>
+          className={cn(
+            // The hairline gives the clean separation between photograph and
+            // information, and stops the light studio backdrop hard-edging
+            // against the card surface.
+            "media-zoom relative shrink-0 overflow-hidden bg-navy-soft",
+            wide
+              // Stacked on mobile at a fixed 4:5; from `sm` the column stretches
+              // to the card height so the portrait and the text end flush and no
+              // gap opens beneath the image.
+              ? "aspect-[4/5] border-b border-line-strong sm:aspect-auto sm:w-[280px] sm:self-stretch sm:border-b-0 sm:border-r lg:w-[320px]"
+              : "aspect-[4/5] w-full border-b border-line-strong",
+          )}
+        >
+          <Image
+            src={profile.photo}
+            alt={profile.photoAlt ?? profile.name}
+            placeholder="blur"
+            fill
+            sizes={
+              wide
+                ? "(min-width: 1024px) 300px, (min-width: 640px) 260px, 100vw"
+                : "(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
+            }
+            className="object-cover object-top"
+          />
+          {/* Eases the studio backdrop into the card surface. Confined to the
+              lower edge; the subject is untouched. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-navy-elevated/70 to-transparent"
+            aria-hidden="true"
+          />
+        </div>
+      )}
 
       <div className={cn("flex flex-1 flex-col p-6", wide ? "sm:p-8 lg:p-9" : "lg:p-7")}>
         <h3

@@ -119,7 +119,7 @@ export default function RootLayout({
             "@type": "Person",
             name: founder.name,
             ...(founder.designation ? { jobTitle: founder.designation } : {}),
-            image: `${siteUrl}${founder.photo}`,
+            ...(founder.photo ? { image: `${siteUrl}${founder.photo}` } : {}),
           },
         }
       : {}),

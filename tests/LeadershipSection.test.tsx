@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import LeadershipSection from "@/components/LeadershipSection";
 import FounderNote from "@/components/home/FounderNote";
 import { leadership } from "@/data/leadership";
@@ -28,17 +28,18 @@ describe("LeadershipSection", () => {
     render(<LeadershipSection />);
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(leadership.length);
-    expect(within(cards[0]).getByRole("img")).toHaveAccessibleName(
-      new RegExp(CONFIRMED_NAME, "i"),
-    );
   });
 
-  it("reuses the authentic founder portrait", () => {
-    render(<LeadershipSection />);
-    const src = screen.getByRole("img").getAttribute("src") ?? "";
-    expect(src).toContain("founder");
-    expect(leadership[0].photo.width).toBe(1000);
-    expect(leadership[0].photo.height).toBe(1286);
+  /**
+   * The portrait was withdrawn at the owner's request. This asserts the
+   * withdrawal actually holds end-to-end — no image element, and no reference
+   * to the asset anywhere in the rendered output.
+   */
+  it("publishes no portrait while the photo is withdrawn", () => {
+    const { container } = render(<LeadershipSection />);
+    expect(leadership.every((p) => !p.photo)).toBe(true);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.innerHTML).not.toContain("founder.jpg");
   });
 
   it("links the personal portfolio in a new tab, safely", () => {
@@ -84,7 +85,6 @@ describe("LeadershipSection", () => {
       expect(profile.name.trim().length).toBeGreaterThan(0);
       expect(profile.designation.trim().length).toBeGreaterThan(0);
       expect(profile.bio.trim().length).toBeGreaterThan(0);
-      expect(profile.photoAlt).toContain(profile.name);
     }
   });
 });

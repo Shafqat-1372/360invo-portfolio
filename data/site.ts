@@ -50,17 +50,16 @@ export const founder: {
   /** Personal site, kept separate from company contact details. */
   portfolioUrl: string | null;
   intro: string;
-  photo: string;
-  photoAlt: string;
+  photo: string | null;
 } = {
   name: "Muhammad Shafqat Ashraf",
   designation: "Founder & CEO",
   portfolioUrl: "https://shafqat-ashraf.vercel.app/",
   intro:
     "Building meaningful digital experiences through thoughtful technology, innovation, and a commitment to quality.",
-  photo: "/founder.jpg",
-  // Fallback only — once `name` is set the components derive alt text from it.
-  photoAlt: "Portrait of the founder of 360.Invo",
+  // Portrait temporarily withdrawn at the owner's request. Set this back to
+  // "/founder.jpg" (and restore the asset) to republish it.
+  photo: null,
 };
 
 /**
