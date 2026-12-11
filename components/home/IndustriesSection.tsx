@@ -46,7 +46,7 @@ export default function IndustriesSection() {
             const Icon = icons[i % icons.length];
             return (
               <Reveal key={industry.name} delay={(i % 4) * 0.06}>
-                <div className="group flex h-full flex-col rounded-2xl border border-line-strong bg-navy-elevated p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong/80 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)]">
+                <div className="group flex h-full flex-col rounded-2xl border border-line-strong bg-navy-elevated p-6 card-interactive">
                   <Icon className="h-5 w-5 text-ink-faint transition-colors duration-200 group-hover:text-emerald-bright" strokeWidth={1.6} />
                   <h3 className="font-display mt-4 text-base font-semibold tracking-tight text-ink">
                     {industry.name}

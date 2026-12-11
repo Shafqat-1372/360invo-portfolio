@@ -21,7 +21,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
     <Reveal delay={(index % 3) * 0.08}>
       <Link
         href={`/projects/${project.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong/80 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated card-interactive"
       >
         <div className="bg-grid relative flex h-44 items-center justify-center overflow-hidden border-b border-line-strong bg-navy-soft">
           <div

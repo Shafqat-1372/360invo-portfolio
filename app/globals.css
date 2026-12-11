@@ -37,6 +37,13 @@
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Motion durations. One scale, used everywhere, so interactions across the
+     site feel like one system rather than per-component guesses. */
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+  --dur-sheen: 700ms;
 }
 
 @theme inline {
@@ -211,6 +218,127 @@ html.reveal-all .reveal {
   to {
     transform: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion & interaction system
+   ---------------------------------------------------------------------------
+   One vocabulary for every interactive surface. Colour and border changes run
+   unconditionally (they carry meaning); only transforms and sweeps sit behind
+   `prefers-reduced-motion: no-preference`, so a reduced-motion visitor still
+   gets full affordance feedback without movement.
+   ------------------------------------------------------------------------- */
+
+/* Card surfaces — lift, warm the border, deepen the shadow. */
+.card-interactive {
+  position: relative;
+  transition:
+    border-color var(--dur) var(--ease-premium),
+    box-shadow var(--dur) var(--ease-premium),
+    transform var(--dur) var(--ease-premium);
+}
+
+.card-interactive:hover,
+.card-interactive:focus-within {
+  border-color: color-mix(in srgb, var(--color-emerald) 45%, transparent);
+  box-shadow:
+    0 18px 50px -22px rgba(0, 0, 0, 0.8),
+    0 0 0 1px color-mix(in srgb, var(--color-emerald) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-interactive:hover,
+  .card-interactive:focus-within {
+    transform: translateY(-4px);
+  }
+}
+
+/* Imagery inside a card — a restrained push-in, never a jump. */
+.media-zoom img {
+  transition: transform var(--dur-slow) var(--ease-premium);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .media-zoom img,
+  .group:focus-within .media-zoom img {
+    transform: scale(1.04);
+  }
+}
+
+/* Primary action — a single light sweep. Decorative, so hidden from AT and
+   skipped entirely under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 58%
+    );
+    transform: translateX(-130%);
+    transition: transform var(--dur-sheen) var(--ease-premium);
+    pointer-events: none;
+  }
+
+  .btn-sheen:hover::after,
+  .btn-sheen:focus-visible::after {
+    transform: translateX(130%);
+  }
+}
+
+/* Navigation — a centre-out rule, so the active state is not colour-only. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 0.3rem;
+  height: 1px;
+  background: var(--color-emerald-bright);
+  opacity: 0;
+  transition:
+    left var(--dur) var(--ease-premium),
+    right var(--dur) var(--ease-premium),
+    opacity var(--dur) var(--ease-premium);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  left: 1rem;
+  right: 1rem;
+  opacity: 1;
+}
+
+/* Reading-progress rule under the header. Width is driven by a JS-set custom
+   property; with no JS it simply stays at zero width and is invisible. */
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  transition: transform 80ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    transition: none;
+  }
+}
+
+/* Section seam — a hairline that fades out toward the edges, so bands meet
+   softly instead of with a hard rule. */
+.seam {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 18%,
+    var(--color-line-strong) 82%,
+    transparent
+  );
 }
 
 .text-balance {

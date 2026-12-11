@@ -17,13 +17,13 @@ type ButtonProps = ButtonBaseProps &
   );
 
 const base =
-  "group clip-corner relative inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 active:scale-[0.98]";
+  "group clip-corner relative inline-flex items-center justify-center gap-2 font-semibold transition-[background-color,border-color,box-shadow,filter,transform] duration-[var(--dur)] ease-[var(--ease-premium)] active:scale-[0.98]";
 
 const variants: Record<NonNullable<ButtonBaseProps["variant"]>, string> = {
   primary:
-    "bg-emerald text-abyss shadow-[0_0_0_1px_rgba(14,164,114,0.5),0_0_28px_-8px_rgba(34,185,129,0.55)] hover:brightness-110 hover:shadow-[0_0_0_1px_rgba(14,164,114,0.7),0_0_34px_-6px_rgba(34,185,129,0.7)]",
+    "btn-sheen overflow-hidden bg-emerald text-abyss shadow-[0_0_0_1px_rgba(0,201,141,0.45),0_0_28px_-8px_rgba(43,224,166,0.5)] hover:brightness-[1.06] hover:shadow-[0_0_0_1px_rgba(0,201,141,0.7),0_0_38px_-6px_rgba(43,224,166,0.7)]",
   secondary:
-    "border border-line-strong text-ink hover:border-emerald/50 hover:bg-white/[0.03]",
+    "border border-line-strong text-ink hover:border-emerald/50 hover:bg-white/[0.04]",
 };
 
 const sizes: Record<NonNullable<ButtonBaseProps["size"]>, string> = {

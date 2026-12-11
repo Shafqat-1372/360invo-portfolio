@@ -27,7 +27,7 @@ export default function LeadershipCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated transition-colors duration-200 hover:border-emerald/40",
+        "card-interactive group flex h-full overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated",
         wide ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -40,7 +40,7 @@ export default function LeadershipCard({
           // The hairline gives the clean separation between photograph and
           // information, and stops the light studio backdrop hard-edging
           // against the card surface.
-          "relative shrink-0 overflow-hidden bg-navy-soft",
+          "media-zoom relative shrink-0 overflow-hidden bg-navy-soft",
           wide
             // Stacked on mobile at a fixed 4:5; from `sm` the column stretches
             // to the card height so the portrait and the text end flush and no

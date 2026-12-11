@@ -15,7 +15,7 @@ export default function ServiceCard({ service, index }: { service: Service; inde
       <div
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong/80 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)] lg:p-8"
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-navy-elevated p-7 card-interactive lg:p-8"
       >
         <div className="flex items-start justify-between">
           <span className="font-display text-4xl font-semibold text-ink-faint/70 transition-colors duration-200 group-hover:text-ink-faint">

@@ -9,7 +9,7 @@ export default function BlogCard({ post, index = 0 }: { post: BlogPost; index?: 
     <Reveal delay={(index % 3) * 0.08}>
       <Link
         href={`/insights/${post.slug}`}
-        className="group flex h-full flex-col rounded-2xl border border-line-strong bg-navy-elevated p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong/80 hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)] lg:p-8"
+        className="group flex h-full flex-col rounded-2xl border border-line-strong bg-navy-elevated p-7 card-interactive lg:p-8"
       >
         <span className="font-mono-label text-xs text-teal">{post.category}</span>
         <h3 className="font-display mt-4 text-xl font-semibold leading-snug tracking-tight text-ink lg:text-2xl">
