@@ -40,21 +40,23 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-line bg-navy">
       <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.25]" aria-hidden="true" />
-      <Container className="relative py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
-          <div>
+      <Container className="relative py-10 md:py-16 lg:py-20">
+        {/* Mobile: brand full width, Company|Work paired, Contact full width.
+            Reset at md so tablet and desktop are untouched. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-1 md:gap-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-3">
-              <span className="relative h-11 w-11 shrink-0">
+              <span className="relative h-9 w-9 shrink-0 md:h-11 md:w-11">
                 <BrandLogo size={44} />
               </span>
               <span className="font-display text-xl font-semibold tracking-tight text-ink">
                 360<span className="text-emerald-bright">Invo</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-muted md:mt-5">
               Engineering Intelligent Solutions for a Connected World.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3 md:mt-6">
               {social.length > 0 && social.map((s) => (
                 <a
                   key={s.label}
@@ -73,12 +75,14 @@ export default function Footer() {
           {footerNav.map((group) => (
             <div key={group.title}>
               <h2 className="font-mono-label text-xs text-ink-faint">{group.title}</h2>
-              <ul className="mt-5 space-y-3">
+              {/* space-y collapses on mobile because each row carries its own
+                  44px min-height, which supplies the rhythm instead. */}
+              <ul className="mt-3 space-y-0 md:mt-5 md:space-y-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-ink-muted transition-colors hover:text-emerald-bright"
+                      className="text-sm text-ink-muted transition-colors hover:text-emerald-bright max-md:flex max-md:min-h-[44px] max-md:items-center"
                     >
                       {link.label}
                     </Link>
@@ -88,15 +92,15 @@ export default function Footer() {
             </div>
           ))}
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h2 className="font-mono-label text-xs text-ink-faint">Contact</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3 space-y-0 md:mt-5 md:space-y-3">
               <li>
                 <a
                   href={gmailComposeHref(siteConfig.email)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-emerald-bright"
+                  className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-emerald-bright max-md:min-h-[44px]"
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0" />
                   {siteConfig.email}
@@ -107,7 +111,7 @@ export default function Footer() {
                   href={whatsappHref(siteConfig.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-emerald-bright"
+                  className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-emerald-bright max-md:min-h-[44px]"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                   {siteConfig.phone}
@@ -117,7 +121,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-line pt-8 lg:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 max-md:text-center md:mt-16 md:gap-6 md:pt-8 lg:flex-row">
           <p className="text-xs text-ink-faint">© 2026 360Invo. All rights reserved.</p>
           <p className="font-mono-label text-xs text-ink-faint">
             Sense. Connect. Understand.{" "}
