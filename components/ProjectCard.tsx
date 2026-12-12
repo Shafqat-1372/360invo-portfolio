@@ -34,9 +34,6 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
           <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-line-strong bg-navy transition-transform duration-300 group-hover:scale-105">
             <Icon className="h-7 w-7 text-emerald-bright" strokeWidth={1.5} />
           </div>
-          <span className="font-mono-label absolute left-4 top-4 rounded-full border border-line-strong bg-navy/80 px-2.5 py-1 text-[11px] text-ink-faint">
-            {project.kind === "portfolio" ? "Portfolio Project" : "Concept Project"}
-          </span>
         </div>
 
         <div className="flex flex-1 flex-col p-7">

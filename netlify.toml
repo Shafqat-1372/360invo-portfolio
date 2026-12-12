@@ -35,3 +35,61 @@
   to = "https://www.360invo.com/:splat"
   status = 301
   force = true
+
+# ---------------------------------------------------------------------------
+# Retired concept projects
+# ---------------------------------------------------------------------------
+# These eight case studies were illustrative scenarios, not delivered work, and
+# have been removed. Each URL was live and indexed, so it gets a permanent
+# redirect to the projects index rather than a 404 — preserving any inbound
+# links and telling search engines the move is permanent.
+#
+# Placed AFTER the canonical-host rule above, which must stay first.
+
+[[redirects]]
+  from = "/projects/industrial-vibration-monitoring"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/smart-agriculture-soil-network"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/keyword-spotting-wearable"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/cold-chain-monitoring-tag"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/iot-gateway-platform"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/on-device-defect-inspection"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/remote-asset-tracker"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/rapid-prototype-sensor-hub"
+  to = "/projects"
+  status = 301
+  force = true

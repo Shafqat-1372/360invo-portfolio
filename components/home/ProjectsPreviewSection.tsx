@@ -13,7 +13,7 @@ export default function ProjectsPreviewSection() {
           <SectionHeading
             eyebrow="Selected Engineering Work"
             title="Selected Projects"
-            description="Delivered engineering work alongside illustrative scenarios. Every card is labelled, so completed projects and concept studies are never conflated."
+            description="Engineering work across embedded firmware, cellular IoT, secure multi-MCU systems and on-device machine learning."
           />
           <Reveal delay={0.1}>
             <Button href="/projects" variant="secondary" size="md" className="shrink-0">
