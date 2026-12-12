@@ -1,0 +1,37 @@
+# Netlify configuration for 360Invo.
+#
+# Deliberately contains no [build] section: build command, publish directory
+# and the Next.js runtime are auto-detected, and keys omitted here continue to
+# come from the Netlify UI. Adding them would silently override those settings.
+
+# ---------------------------------------------------------------------------
+# Canonical host
+# ---------------------------------------------------------------------------
+# Must stay first — Netlify applies redirects in file order, and this one is
+# meant to take priority over anything added later.
+#
+# `from` is a fully-qualified URL, so the rule is scoped to that exact
+# hostname. Deploy previews and branch deploys are served from *different*
+# hostnames, which this pattern does not match:
+#
+#   360invo.netlify.app                  -> redirected  (production alias)
+#   deploy-preview-12--360invo.netlify.app -> NOT matched (preview)
+#   main--360invo.netlify.app              -> NOT matched (branch deploy)
+#
+# So previews remain reachable and reviewable, as intended.
+#
+# `force = true` makes the redirect win even where a real file exists at the
+# path, which is what makes it a true canonical-host rule rather than a
+# fallback. `:splat` carries the rest of the path across; Netlify forwards the
+# query string automatically.
+#
+# Netlify Forms is unaffected: the contact form POSTs to a relative
+# "/__forms.html", so it always posts to whichever host served the page. Once
+# the custom domain is primary that is www.360invo.com, and the POST never
+# touches the netlify.app host. Form *detection* is a build-time parse of
+# public/__forms.html and is independent of redirects.
+[[redirects]]
+  from = "https://360invo.netlify.app/*"
+  to = "https://www.360invo.com/:splat"
+  status = 301
+  force = true
