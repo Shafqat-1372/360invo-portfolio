@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import { X, Mail } from "lucide-react";
 import Container from "@/components/Container";
 import { LinkedInIcon, GitHubIcon, WhatsAppIcon } from "@/components/icons";
@@ -44,8 +44,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-3">
-              <span className="relative h-11 w-11 overflow-hidden rounded-full ring-1 ring-line-strong">
-                <Image src="/logo.jpg" alt="360Invo logo" fill sizes="44px" className="object-cover" />
+              <span className="relative h-11 w-11 shrink-0">
+                <BrandLogo size={44} />
               </span>
               <span className="font-display text-xl font-semibold tracking-tight text-ink">
                 360<span className="text-emerald-bright">Invo</span>

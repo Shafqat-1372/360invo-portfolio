@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -164,15 +164,8 @@ export default function Navbar() {
               className="flex items-center gap-3"
               aria-label="360Invo home"
             >
-              <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-line-strong">
-                <Image
-                  src="/logo.jpg"
-                  alt="360Invo logo"
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                  priority
-                />
+              <span className="relative h-10 w-10 shrink-0">
+                <BrandLogo size={40} priority />
               </span>
               <span className="font-display text-lg font-semibold tracking-tight text-ink">
                 360<span className="text-emerald-bright">Invo</span>

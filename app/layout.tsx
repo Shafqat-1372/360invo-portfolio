@@ -102,7 +102,7 @@ export default function RootLayout({
     "@id": `${siteUrl}/#organization`,
     name: "360Invo",
     url: siteUrl,
-    logo: `${siteUrl}/logo.jpg`,
+    logo: `${siteUrl}/logo.png`,
     description:
       "360Invo is a technology and product engineering company specializing in embedded systems, IoT devices, mobile applications, Edge AI, and TinyML.",
     slogan: "Engineering Intelligent Solutions for a Connected World.",
