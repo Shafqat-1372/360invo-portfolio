@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Eyebrow from "@/components/Eyebrow";
 import CTASection from "@/components/CTASection";
 import { projects, type Project } from "@/data/projects";
+import ProjectPipeline from "@/components/ProjectPipeline";
 import { pageMetadata } from "@/lib/metadata";
 
 const categoryIcon: Record<Project["category"], typeof Cpu> = {
@@ -118,6 +119,53 @@ export default async function ProjectCaseStudy({
               ))}
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      {/* Technical pipeline — the system described stage by stage. */}
+      <section className="relative border-b border-line bg-navy py-20 lg:py-24">
+        <Container>
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <Reveal>
+                <Eyebrow tone="muted" className="mb-5">
+                  Technical Pipeline
+                </Eyebrow>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="font-display text-balance text-2xl font-semibold tracking-tight text-ink lg:text-3xl">
+                  How the system is put together
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
+                  Each stage below describes the structure of the system, from
+                  signal acquisition through to the decision it produces.
+                </p>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <div className="mt-8 rounded-2xl border border-line-strong bg-navy-elevated p-5">
+                  <h3 className="font-mono-label text-[11px] text-ink-faint">Stack</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {project.technology.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-line-strong px-3 py-1 text-xs font-medium text-ink-muted"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.1}>
+              <div className="rounded-3xl border border-line-strong bg-navy-elevated p-7 lg:p-9">
+                <ProjectPipeline stages={project.stages} />
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
 

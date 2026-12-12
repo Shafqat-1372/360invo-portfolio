@@ -16,6 +16,12 @@ export type ProjectCategory =
  */
 export type ProjectKind = "concept" | "portfolio";
 
+/** One stage in a project's signal/data pipeline, rendered as a diagram. */
+export type ProjectStage = {
+  label: string;
+  detail: string;
+};
+
 export type Project = {
   slug: string;
   kind: ProjectKind;
@@ -27,6 +33,12 @@ export type Project = {
   approach: string;
   solution: string;
   outcome: string;
+  /**
+   * The technical pipeline, stage by stage. Describes the structure of the
+   * system — not performance figures, which are only stated where the source
+   * material states them.
+   */
+  stages: ProjectStage[];
 };
 
 // These are concept / illustrative engineering scenarios used to demonstrate
@@ -49,6 +61,13 @@ export const projects: Project[] = [
       "An embedded system pairs a MEMS accelerometer with a low-power MCU running an optimized on-device model. Only classified events and summarized data are transmitted, keeping bandwidth and power consumption low.",
     outcome:
       "Illustrates how Edge AI can move anomaly detection to the point of measurement, reducing reliance on constant connectivity while keeping response time local and immediate.",
+    stages: [
+      { label: "Accelerometer", detail: "Triaxial vibration captured at the machine mount." },
+      { label: "Conditioning", detail: "Signal filtered and windowed ahead of analysis." },
+      { label: "Spectral Analysis", detail: "FFT converts the window to a frequency picture." },
+      { label: "Classification", detail: "Condition inferred on-device from spectral features." },
+      { label: "Alert", detail: "Change in machine state raised without a cloud round-trip." },
+    ],
   },
   {
     slug: "smart-agriculture-soil-network",
@@ -66,6 +85,13 @@ export const projects: Project[] = [
       "Solar-assisted sensor nodes report soil conditions on a scheduled interval over LoRaWAN to a local gateway, which forwards aggregated data to a cloud platform for access and analysis.",
     outcome:
       "Demonstrates an end-to-end IoT architecture designed for range, low power, and unattended operation in outdoor conditions.",
+    stages: [
+      { label: "Soil Probes", detail: "Moisture, temperature and conductivity sampled in the field." },
+      { label: "Node MCU", detail: "Low-power node aggregates readings between sleep cycles." },
+      { label: "Long-Range Link", detail: "Readings relayed over a low-bandwidth rural link." },
+      { label: "Gateway", detail: "Field data consolidated and forwarded upstream." },
+      { label: "Irrigation Insight", detail: "Trends surfaced for irrigation decisions." },
+    ],
   },
   {
     slug: "keyword-spotting-wearable",
@@ -83,6 +109,13 @@ export const projects: Project[] = [
       "A microphone feeds audio frames to a quantized neural network running locally on the device, waking downstream functions only when a recognized keyword is detected.",
     outcome:
       "Shows how TinyML enables always-on intelligence on constrained hardware without a constant network connection or cloud dependency.",
+    stages: [
+      { label: "Microphone", detail: "Continuous audio captured at low power." },
+      { label: "Feature Extraction", detail: "Audio reduced to a compact spectral representation." },
+      { label: "TinyML Model", detail: "A small always-on network listens for the target word." },
+      { label: "Wake Decision", detail: "The device wakes only on a confident match." },
+      { label: "Action", detail: "Downstream processing starts, battery preserved until then." },
+    ],
   },
   {
     slug: "cold-chain-monitoring-tag",
@@ -100,6 +133,13 @@ export const projects: Project[] = [
       "Firmware samples and stores temperature data on a defined interval; a mobile application scans nearby tags to display current status, history, and threshold alerts.",
     outcome:
       "Illustrates a compact embedded-to-mobile pipeline built for logistics visibility without infrastructure-heavy connectivity requirements.",
+    stages: [
+      { label: "Temperature Sensor", detail: "Cold-chain temperature sampled on a fixed interval." },
+      { label: "Excursion Logic", detail: "Readings compared against the permitted band." },
+      { label: "Local Log", detail: "Timestamped history retained on the tag itself." },
+      { label: "BLE Readout", detail: "History transferred when a reader comes into range." },
+      { label: "Chain of Custody", detail: "A continuous record travels with the goods." },
+    ],
   },
   {
     slug: "iot-gateway-platform",
@@ -117,6 +157,13 @@ export const projects: Project[] = [
       "An embedded Linux gateway aggregates data from BLE and Wi-Fi sensors, normalizes it, and publishes it via MQTT over a cellular or Wi-Fi backhaul, with remote device management built in.",
     outcome:
       "Represents a practical architecture for unifying mixed-protocol sensor deployments under a single connected platform.",
+    stages: [
+      { label: "Field Devices", detail: "Heterogeneous sensors speaking different protocols." },
+      { label: "Protocol Bridge", detail: "Payloads normalised into one internal format." },
+      { label: "Buffering", detail: "Data retained locally when the uplink is unavailable." },
+      { label: "Secure Uplink", detail: "Authenticated transport to the platform." },
+      { label: "Fleet View", detail: "Devices monitored and updated as one estate." },
+    ],
   },
   {
     slug: "on-device-defect-inspection",
@@ -134,6 +181,13 @@ export const projects: Project[] = [
       "A camera module feeds frames to an optimized computer-vision model running on local inference hardware, triggering an industrial I/O signal when a defect is detected.",
     outcome:
       "Demonstrates real-time decision-making at the edge for time-sensitive industrial inspection scenarios.",
+    stages: [
+      { label: "Camera", detail: "Frames captured at the inspection point." },
+      { label: "Pre-processing", detail: "Frames normalised for lighting and alignment." },
+      { label: "Vision Model", detail: "A quantised network scores each frame on-device." },
+      { label: "Decision", detail: "Pass or fail determined within the line's cycle time." },
+      { label: "Actuation", detail: "Result signalled to the line without leaving the machine." },
+    ],
   },
   {
     slug: "remote-asset-tracker",
@@ -151,6 +205,13 @@ export const projects: Project[] = [
       "The tracker reports position and status over cellular connectivity; a cross-platform mobile app presents live maps, history, and push notifications for defined events.",
     outcome:
       "Shows an end-to-end embedded-to-mobile flow for remote visibility and control over distributed physical assets.",
+    stages: [
+      { label: "Location Fix", detail: "Position acquired on a duty-cycled schedule." },
+      { label: "Motion Gate", detail: "Fixes taken only when movement is detected." },
+      { label: "Store & Forward", detail: "Positions buffered through connectivity gaps." },
+      { label: "Cellular Uplink", detail: "Batched reports sent when coverage returns." },
+      { label: "Asset History", detail: "Movement reconstructed from the reported track." },
+    ],
   },
   {
     slug: "rapid-prototype-sensor-hub",
@@ -168,6 +229,13 @@ export const projects: Project[] = [
       "A prototyping platform combines several candidate sensors and lightweight firmware, enabling side-by-side evaluation of signal quality and feasibility before architecture decisions are finalized.",
     outcome:
       "Represents how proof-of-concept prototyping de-risks early technical decisions before moving into full engineering.",
+    stages: [
+      { label: "Candidate Sensors", detail: "Several options wired to a common harness." },
+      { label: "Dev-Grade MCU", detail: "Development board hosts minimal bring-up firmware." },
+      { label: "Signal Capture", detail: "Raw output logged under identical conditions." },
+      { label: "Side-by-Side", detail: "Signal quality compared across candidates." },
+      { label: "Design Decision", detail: "Architecture choices de-risked before committing." },
+    ],
   },
 
   // ---------------------------------------------------------------------------
@@ -195,6 +263,14 @@ export const projects: Project[] = [
       "A compact 7-16-3 multilayer perceptron, quantised to INT8, classifies machine condition on-device. A Python reference implementation runs alongside the embedded C core, and cross-language golden-vector testing keeps the two in agreement.",
     outcome:
       "The DSP, feature-engineering and inference stages were built and validated as a single deterministic pipeline, with the Python reference used to cross-validate the embedded C implementation.",
+    stages: [
+      { label: "Vibration Input", detail: "Raw signal acquired on an ARM Cortex-M class target." },
+      { label: "DSP Filtering", detail: "Signal filtered and windowed for analysis." },
+      { label: "FFT", detail: "Window transformed for spectral analysis." },
+      { label: "Feature Engineering", detail: "Seven engineered features computed per window." },
+      { label: "INT8 Inference", detail: "A 7-16-3 MLP, quantised to INT8, classifies condition." },
+      { label: "Golden-Vector Check", detail: "Python reference and embedded C kept in agreement." },
+    ],
   },
   {
     slug: "smart-iot-monitoring-system",
@@ -212,6 +288,14 @@ export const projects: Project[] = [
       "Devices authenticate over DTLS using PSK-ID and PSK. Device state and time-series telemetry are kept separate, and remote procedure calls and over-the-air updates are handled without direct device-to-app communication.",
     outcome:
       "Memory discipline leaves room for TLS and OTA, which is what makes the product manageable and updatable in the field — the three constraints reinforce one another rather than competing.",
+    stages: [
+      { label: "Telemetry", detail: "Industrial measurements gathered on the nRF9160." },
+      { label: "Memory Budget", detail: "Stacks, heap and cipher suites sized from measured use." },
+      { label: "DTLS Session", detail: "Device authenticates with PSK-ID and PSK." },
+      { label: "NB-IoT Uplink", detail: "Data carried over a low-power cellular link." },
+      { label: "State vs Stream", detail: "Device state kept separate from time-series telemetry." },
+      { label: "OTA", detail: "Firmware updated remotely without app-to-device coupling." },
+    ],
   },
   {
     slug: "secure-multi-mcu-smart-access",
@@ -229,6 +313,14 @@ export const projects: Project[] = [
       "Messages are framed with MACs for tamper detection, MAC comparison is constant-time, and malformed frames are rejected early. The protocol was validated with fault injection and fuzzing rather than only functional testing.",
     outcome:
       "Secure links between the microcontrollers are what make it safe for an edge node to take a physical action on another processor's say-so.",
+    stages: [
+      { label: "Controller", detail: "Issues a command with a freshly generated nonce." },
+      { label: "Authenticated UART", detail: "HMAC computed over the nonce and the command." },
+      { label: "Nonce Freshness", detail: "The same command yields a different tag every exchange." },
+      { label: "Frame Validation", detail: "Constant-time MAC compare; malformed frames rejected early." },
+      { label: "Edge Node", detail: "Acts only on a command it can prove is authentic." },
+      { label: "Adversarial Test", detail: "Protocol exercised with fault injection and fuzzing." },
+    ],
   },
   {
     slug: "smart-foot-analytics",
@@ -246,6 +338,14 @@ export const projects: Project[] = [
       "Bare-metal C firmware completes one sample cycle inside a 10 ms window using DMA circular buffering and FIR filtering, chosen for stable, predictable phase behaviour. Rather than raw pressure, it computes biomechanical features — centre-of-pressure trajectory, load distribution, medial/lateral symmetry, and gait-phase segmentation. A quantised INT8 network deployed via TensorFlow Lite Micro classifies three gait classes, streaming to a companion dashboard over a custom BLE 5.0 GATT profile.",
     outcome:
       "As published by the author: over 1,500 gait samples across 50 subjects, classification in under 50 ms, and over 91% accuracy on held-out subjects. Evaluation used subject-independent test splits rather than random sample splits — the detail that separates a defensible result from a beautiful, meaningless accuracy.",
+    stages: [
+      { label: "16-Sensor FSR Array", detail: "Plantar pressure sampled through analog multiplexing." },
+      { label: "Anti-Alias + ADC", detail: "Hardware filter ahead of a 12-bit ADC at 100 Hz." },
+      { label: "DMA + FIR", detail: "Circular buffering and FIR filtering inside a 10 ms window." },
+      { label: "Biomechanical Features", detail: "Centre of pressure, load distribution, symmetry, gait phase." },
+      { label: "TFLite Micro", detail: "Quantised INT8 network classifies three gait classes." },
+      { label: "BLE 5.0 GATT", detail: "Metrics streamed to a companion dashboard." },
+    ],
   },
   {
     slug: "aeyes-assistive-ai",
@@ -263,5 +363,11 @@ export const projects: Project[] = [
       "Conversational agents are deployed into physical hardware nodes, moving the interface away from a screen and into the environment the user is already in.",
     outcome:
       "Demonstrates how a general-purpose language model can be embedded into a dedicated assistive device.",
+    stages: [
+      { label: "Voice Capture", detail: "Speech captured at the hardware node." },
+      { label: "Raspberry Pi 4", detail: "On-device compute hosts the interaction loop." },
+      { label: "Language Model", detail: "A conversational agent interprets the request." },
+      { label: "Spoken Response", detail: "Interaction completes by voice, not a screen." },
+    ],
   },
 ];
