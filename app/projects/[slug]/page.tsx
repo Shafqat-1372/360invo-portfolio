@@ -82,7 +82,7 @@ export default async function ProjectCaseStudy({
               <Reveal delay={0.05}>
                 <div className="flex items-center gap-3">
                   <span className="font-mono-label rounded-full border border-line-strong bg-navy-elevated px-3 py-1 text-[11px] text-ink-faint">
-                    Concept Project
+                    {project.kind === "portfolio" ? "Portfolio Project" : "Concept Project"}
                   </span>
                   <Eyebrow tone="teal">{project.category}</Eyebrow>
                 </div>

@@ -8,8 +8,17 @@ export type ProjectCategory =
   | "Connected Products"
   | "Prototype Engineering";
 
+/**
+ * Distinguishes real delivered engineering work from the illustrative
+ * scenarios that were written to demonstrate an approach. The badge on every
+ * card and case-study page is driven by this, so the two can never be
+ * conflated.
+ */
+export type ProjectKind = "concept" | "portfolio";
+
 export type Project = {
   slug: string;
+  kind: ProjectKind;
   title: string;
   category: ProjectCategory;
   summary: string;
@@ -26,6 +35,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "industrial-vibration-monitoring",
+    kind: "concept",
     title: "Industrial Vibration Monitoring Node",
     category: "Edge AI",
     summary:
@@ -42,6 +52,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-agriculture-soil-network",
+    kind: "concept",
     title: "Smart Agriculture Soil Sensor Network",
     category: "IoT Device",
     summary:
@@ -58,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     slug: "keyword-spotting-wearable",
+    kind: "concept",
     title: "Low-Power Keyword Spotting Wearable",
     category: "TinyML",
     summary:
@@ -74,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cold-chain-monitoring-tag",
+    kind: "concept",
     title: "Cold Chain Monitoring Tag",
     category: "Smart Sensors",
     summary:
@@ -90,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "iot-gateway-platform",
+    kind: "concept",
     title: "Modular IoT Gateway Platform",
     category: "Connected Products",
     summary:
@@ -106,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "on-device-defect-inspection",
+    kind: "concept",
     title: "On-Device Visual Defect Inspection",
     category: "Edge AI",
     summary:
@@ -122,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     slug: "remote-asset-tracker",
+    kind: "concept",
     title: "Remote Asset Tracker with Companion App",
     category: "Mobile IoT",
     summary:
@@ -138,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rapid-prototype-sensor-hub",
+    kind: "concept",
     title: "Rapid Prototype: Multi-Sensor Hub",
     category: "Prototype Engineering",
     summary:
@@ -151,5 +168,100 @@ export const projects: Project[] = [
       "A prototyping platform combines several candidate sensors and lightweight firmware, enabling side-by-side evaluation of signal quality and feasibility before architecture decisions are finalized.",
     outcome:
       "Represents how proof-of-concept prototyping de-risks early technical decisions before moving into full engineering.",
+  },
+
+  // ---------------------------------------------------------------------------
+  // Portfolio projects — real engineering work.
+  //
+  // Content is drawn from the owner's own published portfolio and his two
+  // technical write-ups. Figures that appear below (sample counts, accuracy,
+  // latency) are HIS stated results, reproduced as published; none were
+  // invented here. No client names or deployment claims appear, because none
+  // were stated.
+  // ---------------------------------------------------------------------------
+  {
+    slug: "real-time-edge-ai-vibration-anomaly-detection",
+    kind: "portfolio",
+    title: "Real-Time Edge AI Vibration Anomaly Detection",
+    category: "Edge AI",
+    summary:
+      "An embedded Edge AI pipeline that filters, transforms and classifies vibration data entirely on a resource-constrained MCU, rather than offloading to a server.",
+    technology: ["C99", "ARM Cortex-M", "FreeRTOS", "TinyML", "FFT / DSP", "INT8 Quantisation"],
+    challenge:
+      "Predictive maintenance needs vibration analysis and anomaly classification running directly on a resource-constrained MCU — filtering, FFT, feature extraction and inference all in one deterministic pipeline, not offloaded to a server.",
+    approach:
+      "The signal is filtered, windowed and transformed via FFT for spectral analysis, with seven engineered vibration features computed per window. The pipeline was architected for ARM Cortex-M / STM32-class targets, where every stage has to fit a fixed time budget.",
+    solution:
+      "A compact 7-16-3 multilayer perceptron, quantised to INT8, classifies machine condition on-device. A Python reference implementation runs alongside the embedded C core, and cross-language golden-vector testing keeps the two in agreement.",
+    outcome:
+      "The DSP, feature-engineering and inference stages were built and validated as a single deterministic pipeline, with the Python reference used to cross-validate the embedded C implementation.",
+  },
+  {
+    slug: "smart-iot-monitoring-system",
+    kind: "portfolio",
+    title: "Smart IoT Monitoring System",
+    category: "IoT Device",
+    summary:
+      "Low-power industrial telemetry over NB-IoT, built on Zephyr RTOS, with the networking stack, security and OTA fitted into a few hundred kilobytes of RAM.",
+    technology: ["nRF9160", "Zephyr RTOS", "NB-IoT", "mbedTLS", "DTLS", "Golioth"],
+    challenge:
+      "Cellular IoT firmware has to solve three problems at once: fitting a full networking stack into a few hundred kilobytes of RAM, securing links between components, and transmitting reliably over intermittent cellular connections. The nRF9160 offers 1 MB flash and 256 KB RAM to do it in.",
+    approach:
+      "Measurement before optimisation — Zephyr's ram_report, rom_report and puncover identify what actually consumes memory, rather than guessing. Stacks and heap are right-sized from observed high-water marks, unused subsystems such as shells, IPv6 and filesystems are disabled, and the mbedTLS cipher-suite list is cut to the one suite the cloud actually uses.",
+    solution:
+      "Devices authenticate over DTLS using PSK-ID and PSK. Device state and time-series telemetry are kept separate, and remote procedure calls and over-the-air updates are handled without direct device-to-app communication.",
+    outcome:
+      "Memory discipline leaves room for TLS and OTA, which is what makes the product manageable and updatable in the field — the three constraints reinforce one another rather than competing.",
+  },
+  {
+    slug: "secure-multi-mcu-smart-access",
+    kind: "portfolio",
+    title: "Secure Multi-MCU Smart Access",
+    category: "Embedded Product",
+    summary:
+      "A multi-MCU access-control platform with an authenticated inter-processor protocol, validated with fault injection and fuzzing.",
+    technology: ["nRF52840", "ESP32", "nRF9160", "HMAC", "Fault Injection", "Fuzzing"],
+    challenge:
+      "When an access-control system spans several microcontrollers, the UART links between them become part of the attack surface. The threat model has to cover spoofing, replay and tampering — not just external network attacks.",
+    approach:
+      "A challenge-response handshake over a shared secret provisioned at manufacture: the controller sends a request with a fresh nonce, and the responder returns an HMAC over the nonce and the command. Because the nonce changes every time, the same command produces a different authentication tag on every exchange, which is what defeats replay.",
+    solution:
+      "Messages are framed with MACs for tamper detection, MAC comparison is constant-time, and malformed frames are rejected early. The protocol was validated with fault injection and fuzzing rather than only functional testing.",
+    outcome:
+      "Secure links between the microcontrollers are what make it safe for an edge node to take a physical action on another processor's say-so.",
+  },
+  {
+    slug: "smart-foot-analytics",
+    kind: "portfolio",
+    title: "Smart Foot Analytics",
+    category: "TinyML",
+    summary:
+      "A gait-analysis research prototype: a 16-sensor FSR array, hard real-time firmware, and a quantised neural network classifying on-device.",
+    technology: ["TinyML", "FSR Sensor Array", "TensorFlow Lite Micro", "BLE 5.0", "DMA", "FIR Filtering"],
+    challenge:
+      "Portable gait analysis has to classify in real time on embedded hardware with no cloud dependency — a complete pipeline from custom sensing through to a trained model, all inside a hard real-time budget.",
+    approach:
+      "A 16-sensor force-sensitive-resistor array with analog multiplexing and a 12-bit ADC sampling at 100 Hz. A hardware anti-aliasing filter removes high-frequency noise before sampling, because a noisy signal there means a model that learns noise later. FSRs are cheap and thin, but nonlinear, drift with temperature and vary unit to unit, so pressure is normalised per sensor.",
+    solution:
+      "Bare-metal C firmware completes one sample cycle inside a 10 ms window using DMA circular buffering and FIR filtering, chosen for stable, predictable phase behaviour. Rather than raw pressure, it computes biomechanical features — centre-of-pressure trajectory, load distribution, medial/lateral symmetry, and gait-phase segmentation. A quantised INT8 network deployed via TensorFlow Lite Micro classifies three gait classes, streaming to a companion dashboard over a custom BLE 5.0 GATT profile.",
+    outcome:
+      "As published by the author: over 1,500 gait samples across 50 subjects, classification in under 50 ms, and over 91% accuracy on held-out subjects. Evaluation used subject-independent test splits rather than random sample splits — the detail that separates a defensible result from a beautiful, meaningless accuracy.",
+  },
+  {
+    slug: "aeyes-assistive-ai",
+    kind: "portfolio",
+    title: "The AEyes Assistive AI",
+    category: "Edge AI",
+    summary:
+      "Deploying conversational AI agents into physical hardware nodes, bringing voice interaction to an embedded device rather than a screen.",
+    technology: ["Raspberry Pi 4", "LLM", "Voice AI"],
+    challenge:
+      "Conversational AI is usually met through a screen. Putting an agent into a physical hardware node means handling audio capture, the interaction loop and the compute budget on the device itself.",
+    approach:
+      "An assistive system built on Raspberry Pi 4 hardware, combining a language model with a voice interface so interaction happens by speech rather than through an app.",
+    solution:
+      "Conversational agents are deployed into physical hardware nodes, moving the interface away from a screen and into the environment the user is already in.",
+    outcome:
+      "Demonstrates how a general-purpose language model can be embedded into a dedicated assistive device.",
   },
 ];

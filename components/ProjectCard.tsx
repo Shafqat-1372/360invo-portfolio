@@ -35,7 +35,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
             <Icon className="h-7 w-7 text-emerald-bright" strokeWidth={1.5} />
           </div>
           <span className="font-mono-label absolute left-4 top-4 rounded-full border border-line-strong bg-navy/80 px-2.5 py-1 text-[11px] text-ink-faint">
-            Concept Project
+            {project.kind === "portfolio" ? "Portfolio Project" : "Concept Project"}
           </span>
         </div>
 
