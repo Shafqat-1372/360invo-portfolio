@@ -45,10 +45,10 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-3">
               <span className="relative h-11 w-11 overflow-hidden rounded-full ring-1 ring-line-strong">
-                <Image src="/logo.jpg" alt="360.Invo logo" fill sizes="44px" className="object-cover" />
+                <Image src="/logo.jpg" alt="360Invo logo" fill sizes="44px" className="object-cover" />
               </span>
               <span className="font-display text-xl font-semibold tracking-tight text-ink">
-                360<span className="text-emerald-bright">.</span>Invo
+                360<span className="text-emerald-bright">Invo</span>
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-muted">
@@ -61,7 +61,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`360.Invo on ${s.label}`}
+                  aria-label={`360Invo on ${s.label}`}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink-muted transition-colors hover:border-emerald hover:text-emerald-bright"
                 >
                   <s.icon className="h-4 w-4" />
@@ -118,7 +118,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-line pt-8 lg:flex-row">
-          <p className="text-xs text-ink-faint">© 2026 360.Invo. All rights reserved.</p>
+          <p className="text-xs text-ink-faint">© 2026 360Invo. All rights reserved.</p>
           <p className="font-mono-label text-xs text-ink-faint">
             Sense. Connect. Understand.{" "}
             <span className="text-emerald-bright">Respond.</span>

@@ -32,7 +32,7 @@ export function pageMetadata({
       title,
       description,
       url,
-      siteName: "360.Invo",
+      siteName: "360Invo",
       type,
     },
     twitter: {

@@ -13,7 +13,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = pageMetadata({
   title: "About — Technology & Engineering Solutions Company",
   description:
-    "360.Invo is a multidisciplinary technology and engineering solutions company, bringing embedded engineering, IoT, software, mobile, AI and Edge AI together to build intelligent connected systems.",
+    "360Invo is a multidisciplinary technology and engineering solutions company, bringing embedded engineering, IoT, software, mobile, AI and Edge AI together to build intelligent connected systems.",
   path: "/about",
 });
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About 360.Invo"
+        eyebrow="About 360Invo"
         title="Engineering the Future of Connected Technology"
       />
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
             <Reveal>
               <p className="text-balance text-lg leading-relaxed text-ink lg:text-xl">
-                360.Invo is a technology and product engineering company focused on
+                360Invo is a technology and product engineering company focused on
                 developing intelligent and connected technology solutions.
               </p>
               <p className="mt-6 text-base leading-relaxed text-ink-muted lg:text-lg">

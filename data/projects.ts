@@ -21,7 +21,7 @@ export type Project = {
 };
 
 // These are concept / illustrative engineering scenarios used to demonstrate
-// 360.Invo's engineering approach. They are clearly labeled as concept
+// 360Invo's engineering approach. They are clearly labeled as concept
 // projects and do not represent completed client engagements.
 export const projects: Project[] = [
   {

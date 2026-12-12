@@ -63,7 +63,7 @@ export default async function ProjectCaseStudy({
       <section className="relative overflow-hidden border-b border-line bg-abyss pb-16 pt-36 lg:pb-20 lg:pt-44">
         <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.3]" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute left-1/2 top-[-20%] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald/15 blur-[130px]"
+          className="pointer-events-none absolute left-1/2 top-[-20%] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-fill/15 blur-[130px]"
           aria-hidden="true"
         />
         <Container className="relative">

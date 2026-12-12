@@ -11,7 +11,7 @@ import { services } from "@/data/services";
 export const metadata: Metadata = pageMetadata({
   title: "Engineering Services — Embedded, IoT, Software, Mobile & AI",
   description:
-    "Seven engineering divisions from 360.Invo: embedded engineering, IoT, software engineering, mobile applications, AI and machine learning, Edge AI, and product prototyping.",
+    "Seven engineering divisions from 360Invo: embedded engineering, IoT, software engineering, mobile applications, AI and machine learning, Edge AI, and product prototyping.",
   path: "/services",
 });
 
@@ -62,7 +62,7 @@ export default function ServicesPage() {
                               className="flex gap-2.5 text-sm leading-relaxed text-ink-muted"
                             >
                               <span
-                                className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-emerald"
+                                className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-emerald-fill"
                                 aria-hidden="true"
                               />
                               {problem}

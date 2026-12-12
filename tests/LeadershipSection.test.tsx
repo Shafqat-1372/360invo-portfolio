@@ -13,7 +13,7 @@ describe("LeadershipSection", () => {
   it("renders the section heading and supporting copy", () => {
     render(<LeadershipSection />);
     expect(
-      screen.getByRole("heading", { name: /the people behind 360\.invo/i }),
+      screen.getByRole("heading", { name: /the people behind 360invo/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/leadership driven by technology/i)).toBeInTheDocument();
   });
@@ -93,7 +93,7 @@ describe("FounderNote (homepage)", () => {
   it("renders once the name is confirmed", () => {
     render(<FounderNote />);
     expect(screen.getByText(CONFIRMED_NAME)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /more about 360\.invo/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /more about 360invo/i })).toHaveAttribute(
       "href",
       "/about",
     );

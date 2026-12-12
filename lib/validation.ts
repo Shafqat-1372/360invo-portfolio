@@ -40,7 +40,7 @@ export function sanitizeText(value: string): string {
 
 export function formatContactMessage(data: ContactFormData): string {
   const lines = [
-    "New project inquiry — 360.Invo",
+    "New project inquiry — 360Invo",
     "",
     `Name: ${sanitizeText(data.name)}`,
   ];

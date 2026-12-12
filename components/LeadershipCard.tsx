@@ -85,7 +85,7 @@ export default function LeadershipCard({
           {profile.designation}
         </p>
 
-        <div className="mt-4 h-px w-10 bg-emerald/40" aria-hidden="true" />
+        <div className="mt-4 h-px w-10 bg-emerald-fill/40" aria-hidden="true" />
 
         <p
           className={cn(

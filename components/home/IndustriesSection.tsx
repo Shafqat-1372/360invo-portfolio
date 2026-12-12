@@ -38,7 +38,7 @@ export default function IndustriesSection() {
         <SectionHeading
           eyebrow="Industries"
           title="Technology With Real-World Applications"
-          description="The same core engineering disciplines apply across a wide range of physical and connected environments."
+          description="The same core engineering disciplines apply across a wide range of environments — connected hardware, industrial systems, and the software that runs alongside them."
         />
 
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-16 lg:grid-cols-4">

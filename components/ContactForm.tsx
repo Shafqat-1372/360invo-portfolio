@@ -45,7 +45,10 @@ type Channel = "whatsapp" | "email";
  * The form's values are preserved in every state. They are cleared only when
  * the user explicitly starts a new inquiry.
  */
-type Status = "idle" | "opened" | "blocked";
+type Status = "idle" | "submitting" | "sent" | "failed" | "opened" | "blocked";
+
+/** Must match the form declared in public/__forms.html. */
+const NETLIFY_FORM_NAME = "project-inquiry";
 
 export default function ContactForm() {
   const [form, setForm] = useState<ContactFormData>(initialState);
@@ -53,6 +56,8 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [channel, setChannel] = useState<Channel>("whatsapp");
   const [copied, setCopied] = useState(false);
+  // Honeypot: real people never see or fill this. A non-empty value means a bot.
+  const [botField, setBotField] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
   function update<K extends keyof ContactFormData>(key: K, value: string) {
@@ -85,7 +90,7 @@ export default function ContactForm() {
     const url =
       target === "whatsapp"
         ? whatsappHref(siteConfig.whatsappNumber, message)
-        : gmailComposeHref(siteConfig.email, "New project inquiry — 360.Invo", message);
+        : gmailComposeHref(siteConfig.email, "New project inquiry — 360Invo", message);
 
     setChannel(target);
 
@@ -102,6 +107,52 @@ export default function ContactForm() {
     }
 
     setStatus("opened");
+  }
+
+  /**
+   * Primary path: POST to Netlify Forms so the enquiry is captured server-side
+   * even if the visitor never completes a send in WhatsApp.
+   *
+   * The target is the static file in public/ that declares the schema —
+   * Netlify parses that at deploy time; it cannot see a React-rendered form.
+   */
+  async function submitToNetlify(event: React.FormEvent) {
+    event.preventDefault();
+    if (status === "submitting") return;
+    if (!validate()) return;
+
+    // Silently succeed for bots: no submission, no signal that it was caught.
+    if (botField) {
+      setStatus("sent");
+      return;
+    }
+
+    setStatus("submitting");
+
+    const body = new URLSearchParams({
+      "form-name": NETLIFY_FORM_NAME,
+      "bot-field": "",
+      name: form.name,
+      company: form.company,
+      email: form.email,
+      phone: form.phone,
+      projectType: form.projectType,
+      timeline: form.timeline,
+      description: form.description,
+    });
+
+    try {
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      // Netlify answers 200 on success; anything else is a real failure and
+      // must not be reported to the visitor as sent.
+      setStatus(response.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    }
   }
 
   async function copyDetails() {
@@ -123,6 +174,86 @@ export default function ContactForm() {
     setStatus("idle");
   }
 
+  // Captured by Netlify Forms — this one genuinely means "received".
+  if (status === "sent") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-col items-center rounded-3xl border border-emerald/40 bg-emerald-fill/5 p-12 text-center"
+      >
+        <CheckCircle2 className="h-10 w-10 text-emerald-bright" />
+        <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight text-ink">
+          Thank you — we&apos;ve received your enquiry
+        </h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
+          Your project details are with us and we&apos;ll be in touch. If it&apos;s
+          urgent, you can also reach us on WhatsApp.
+        </p>
+        <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => send("whatsapp")}
+            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-emerald/50"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Message us on WhatsApp
+          </button>
+          <button
+            type="button"
+            onClick={startOver}
+            className="text-sm font-semibold text-ink-muted transition-colors hover:text-ink"
+          >
+            Send another enquiry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Submission failed. Input is preserved and the alternatives still work.
+  if (status === "failed") {
+    return (
+      <div role="alert" className="rounded-3xl border border-amber-400/40 bg-amber-400/5 p-8 sm:p-10">
+        <div className="flex flex-col items-center text-center">
+          <AlertTriangle className="h-9 w-9 text-amber-300" />
+          <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight text-ink">
+            We couldn&apos;t send that
+          </h3>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+            Something went wrong on the way to us, and{" "}
+            <strong className="text-ink">your answers are saved</strong>. Try again, or
+            use one of the options below.
+          </p>
+        </div>
+        <div className="mt-7 flex flex-col gap-3">
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-fill px-7 py-4 text-sm font-semibold text-on-emerald transition-all hover:brightness-110"
+          >
+            Back to the form and retry
+          </button>
+          <button
+            type="button"
+            onClick={() => send("whatsapp")}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink transition-colors hover:border-emerald/50"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Send via WhatsApp instead
+          </button>
+          <a
+            href={mailtoHref(siteConfig.email, "New project inquiry — 360Invo", formatContactMessage(form))}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink-muted transition-colors hover:border-emerald/50 hover:text-ink"
+          >
+            <Mail className="h-4 w-4" />
+            Open in my email app
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   // Verifiably opened. This confirms the compose window opened -- NOT that the
   // message was sent -- so the copy says exactly that.
   if (status === "opened") {
@@ -130,7 +261,7 @@ export default function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col items-center rounded-3xl border border-emerald/40 bg-emerald/5 p-12 text-center"
+        className="flex flex-col items-center rounded-3xl border border-emerald/40 bg-emerald-fill/5 p-12 text-center"
       >
         <CheckCircle2 className="h-10 w-10 text-emerald-bright" />
         <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight text-ink">
@@ -185,8 +316,8 @@ export default function ContactForm() {
 
         <div className="mt-7 flex flex-col gap-3">
           <a
-            href={mailtoHref(siteConfig.email, "New project inquiry — 360.Invo", message)}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald px-7 py-4 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+            href={mailtoHref(siteConfig.email, "New project inquiry — 360Invo", message)}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-fill px-7 py-4 text-sm font-semibold text-on-emerald transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
           >
             <Mail className="h-4 w-4" />
             Open in my email app
@@ -236,10 +367,30 @@ export default function ContactForm() {
   return (
     <form
       ref={formRef}
-      onSubmit={(e) => e.preventDefault()}
+      name={NETLIFY_FORM_NAME}
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      onSubmit={submitToNetlify}
       noValidate
       className="grid grid-cols-1 gap-6 sm:grid-cols-2"
     >
+      <input type="hidden" name="form-name" value={NETLIFY_FORM_NAME} />
+
+      {/* Honeypot. Hidden from people and from assistive tech; only bots
+          fill it, and a filled value means the submission is discarded. */}
+      <p className="hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input
+            name="bot-field"
+            tabIndex={-1}
+            autoComplete="off"
+            value={botField}
+            onChange={(e) => setBotField(e.target.value)}
+          />
+        </label>
+      </p>
       <Field label="Name" htmlFor="name" error={errors.name}>
         <input
           id="name"
@@ -349,29 +500,28 @@ export default function ContactForm() {
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
         <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-fill px-7 py-4 text-sm font-semibold text-on-emerald transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {status === "submitting" ? "Sending…" : "Send Enquiry"}
+        </button>
+        <button
           type="button"
           onClick={() => send("whatsapp")}
-          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald px-7 py-4 text-sm font-semibold text-abyss transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-emerald/50"
         >
           <WhatsAppIcon className="h-4 w-4" />
           Send via WhatsApp
         </button>
-        <button
-          type="button"
-          onClick={() => send("email")}
-          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line-strong px-7 py-4 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink-faint hover:bg-white/[0.03]"
-        >
-          Send via Email
-        </button>
       </div>
       <p className="text-xs leading-relaxed text-ink-muted sm:col-span-2">
-        Both options open a new tab with your details pre-filled —{" "}
-        <strong className="text-ink">nothing is sent until you press send there</strong>. If
-        your browser blocks the tab, we&apos;ll show you other ways to reach us and keep
-        everything you typed. Prefer email?{" "}
+        <strong className="text-ink">Send Enquiry</strong> delivers your details straight
+        to us. WhatsApp opens a pre-filled chat instead, if you prefer. Either way,
+        nothing you type is lost. Prefer email?{" "}
         <a
           className="text-emerald-bright underline underline-offset-2 decoration-emerald/40 hover:decoration-emerald-bright"
-          href={mailtoHref(siteConfig.email, "New project inquiry — 360.Invo")}
+          href={mailtoHref(siteConfig.email, "New project inquiry — 360Invo")}
         >
           {siteConfig.email}
         </a>

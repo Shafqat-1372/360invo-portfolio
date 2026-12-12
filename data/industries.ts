@@ -49,3 +49,18 @@ export const industries: Industry[] = [
     description: "Distributed sensing for environmental and climate data collection.",
   },
 ];
+
+/**
+ * Sectors 360Invo is expanding into.
+ *
+ * ⚠️ EDIT ME — intentionally empty.
+ *
+ * While this list is empty nothing extra renders, so the site never implies
+ * delivered work in a sector where there is none. Add an entry only when the
+ * expansion is real, and keep the wording about capability rather than
+ * completed engagements. Example shape:
+ *
+ *   { name: "Human Resources Technology",
+ *     description: "<what the engineering capability is, not who it was for>" }
+ */
+export const emergingSectors: Industry[] = [];

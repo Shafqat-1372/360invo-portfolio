@@ -3,7 +3,7 @@ export type TechCategory = {
   label: string;
   items: string[];
   /**
-   * Set when the category lists disciplines 360.Invo works in rather than
+   * Set when the category lists disciplines 360Invo works in rather than
    * specific tools. Keeps capability claims separable from tool claims.
    */
   disciplineOnly?: boolean;
@@ -13,7 +13,7 @@ export type TechCategory = {
  * Technology stack.
  *
  * ⚠️ Two rules for editing this file:
- *   1. Only list a named tool, framework or platform that 360.Invo has
+ *   1. Only list a named tool, framework or platform that 360Invo has
  *      actually worked with. Do not add brands to look broader.
  *   2. Where a capability is real but the specific toolchain varies by
  *      project, use discipline terms and set `disciplineOnly: true`.

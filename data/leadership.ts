@@ -54,7 +54,7 @@ export const leadership: LeadershipProfile[] =
           designation: founder.designation,
           // Verbatim opening paragraph of the biography supplied by the owner.
           bio:
-            "Muhammad Shafqat Ashraf is the Founder and CEO of 360.Invo, where he " +
+            "Muhammad Shafqat Ashraf is the Founder and CEO of 360Invo, where he " +
             "leads the company's vision of transforming complex ideas into meaningful " +
             "digital products, intelligent systems, and technology-driven solutions. " +
             "His approach to technology combines engineering principles, analytical " +
@@ -67,7 +67,7 @@ export const leadership: LeadershipProfile[] =
               "functionality alone. It requires thoughtful system architecture, " +
               "maintainable code, efficient performance, seamless user experiences, and " +
               "the ability to evolve as business requirements grow.",
-            "Through 360.Invo, his vision is to bring together modern software " +
+            "Through 360Invo, his vision is to bring together modern software " +
               "development, artificial intelligence, Internet of Things (IoT), embedded " +
               "intelligence, and contemporary digital engineering practices to explore " +
               "and develop solutions that are practical, scalable, and purpose-driven.",
@@ -75,7 +75,7 @@ export const leadership: LeadershipProfile[] =
               "selecting technologies, designing systems with long-term maintainability " +
               "in mind, and balancing technical sophistication with usability, " +
               "reliability, and measurable business value.",
-            "As the founder of 360.Invo, he is focused on building a technology-oriented " +
+            "As the founder of 360Invo, he is focused on building a technology-oriented " +
               "organization where innovation is supported by disciplined engineering, " +
               "continuous learning, technical excellence, and a commitment to delivering " +
               "digital solutions that make a meaningful difference.",

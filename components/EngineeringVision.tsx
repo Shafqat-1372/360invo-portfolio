@@ -61,7 +61,7 @@ export default function EngineeringVision() {
                 <blockquote className="font-display mt-4 text-balance text-xl font-semibold leading-[1.45] tracking-tight text-ink lg:text-2xl">
                   {profile.philosophy}
                 </blockquote>
-                <div className="mt-5 h-px w-12 bg-emerald/50" aria-hidden="true" />
+                <div className="mt-5 h-px w-12 bg-emerald-fill/50" aria-hidden="true" />
                 <p className="mt-4 text-sm text-ink-faint">
                   {profile.name} · {profile.designation}
                 </p>

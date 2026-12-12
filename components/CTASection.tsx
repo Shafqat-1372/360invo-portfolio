@@ -7,7 +7,7 @@ export default function CTASection() {
     <section className="relative overflow-hidden border-t border-line bg-abyss py-24 lg:py-32">
       <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.18]" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/6 blur-[160px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-fill/6 blur-[160px]"
         aria-hidden="true"
       />
       <Container className="relative">

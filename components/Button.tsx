@@ -21,7 +21,7 @@ const base =
 
 const variants: Record<NonNullable<ButtonBaseProps["variant"]>, string> = {
   primary:
-    "btn-sheen overflow-hidden bg-emerald text-abyss shadow-[0_0_0_1px_rgba(0,201,141,0.45),0_0_28px_-8px_rgba(43,224,166,0.5)] hover:brightness-[1.06] hover:shadow-[0_0_0_1px_rgba(0,201,141,0.7),0_0_38px_-6px_rgba(43,224,166,0.7)]",
+    "btn-sheen overflow-hidden bg-emerald-fill text-on-emerald shadow-[0_0_0_1px_rgba(0,201,141,0.45),0_0_28px_-8px_rgba(43,224,166,0.5)] hover:brightness-[1.06] hover:shadow-[0_0_0_1px_rgba(0,201,141,0.7),0_0_38px_-6px_rgba(43,224,166,0.7)]",
   secondary:
     "border border-line-strong text-ink hover:border-emerald/50 hover:bg-white/[0.04]",
 };

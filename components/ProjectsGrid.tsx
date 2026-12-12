@@ -27,7 +27,7 @@ export default function ProjectsGrid() {
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
               filter === cat
-                ? "border-emerald bg-emerald/10 text-emerald-bright"
+                ? "border-emerald bg-emerald-fill/10 text-emerald-bright"
                 : "border-line-strong text-ink-muted hover:border-line-strong/80 hover:text-ink",
             )}
           >

@@ -17,6 +17,19 @@ function token(name: string): string {
   return match[1];
 }
 
+/** Reads a token from the `:root[data-theme="light"]` block specifically. */
+const lightBlock = (() => {
+  const start = css.indexOf('[data-theme="light"]');
+  if (start === -1) throw new Error("light theme block not found in globals.css");
+  return css.slice(start, css.indexOf("}", start));
+})();
+
+function lightToken(name: string): string {
+  const match = lightBlock.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!match) throw new Error(`light token --color-${name} not found`);
+  return match[1];
+}
+
 function channel(value: number) {
   const c = value / 255;
   return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -110,5 +123,35 @@ describe("WCAG 2.2 AA — text contrast (SC 1.4.3)", () => {
 
   it("declares scroll-padding-top for SC 2.4.11 (focus not obscured)", () => {
     expect(css).toMatch(/scroll-padding-top:\s*[\d.]+rem/);
+  });
+  /**
+   * The light theme redefines the same token names, so it needs the same
+   * guarantee. The accent in particular must differ between themes: #00c98d
+   * scores only 2.16:1 on white, so a darker variant is used for text while
+   * the fill colour stays brand green.
+   */
+  it.each(TEXT_COLORS)("light theme: %s clears 4.5:1 on every light surface", (fg) => {
+    for (const bg of SURFACES) {
+      const ratio = contrast(lightToken(fg), lightToken(bg));
+      expect(
+        ratio,
+        `light ${fg} (${lightToken(fg)}) on ${bg} (${lightToken(bg)}) = ${ratio.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("light theme keeps the same tonal hierarchy as dark", () => {
+    const faint = contrast(lightToken("ink-faint"), lightToken("abyss"));
+    const muted = contrast(lightToken("ink-muted"), lightToken("abyss"));
+    const ink = contrast(lightToken("ink"), lightToken("abyss"));
+    expect(faint).toBeLessThan(muted);
+    expect(muted).toBeLessThan(ink);
+  });
+
+  it("the accent fill carries legible on-accent text in both themes", () => {
+    // One fixed ink on a fill that never changes, so it cannot flip with theme.
+    const fill = token("emerald-fill");
+    const onFill = token("on-emerald");
+    expect(contrast(onFill, fill)).toBeGreaterThanOrEqual(4.5);
   });
 });

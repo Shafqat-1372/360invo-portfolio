@@ -1,5 +1,5 @@
 export const siteConfig = {
-  email: "360invo@gmail.com",
+  email: "info@360invo.com",
   phone: "+92 316 1613442",
   whatsappNumber: "923161613442",
 };
@@ -63,7 +63,7 @@ export const founder: {
 };
 
 /**
- * Public profiles for 360.Invo.
+ * Public profiles for 360Invo.
  *
  * ⚠️ EDIT ME — each href is null until a real profile URL is confirmed.
  * A null entry renders no icon at all, so the footer never shows a dead link,

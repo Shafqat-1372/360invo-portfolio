@@ -40,7 +40,7 @@ export default function IoTArchitectureSection() {
                         className={cn(
                           "font-mono-label flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-xs transition-all duration-300",
                           isActive
-                            ? "border-emerald bg-emerald/10 text-emerald-bright"
+                            ? "border-emerald bg-emerald-fill/10 text-emerald-bright"
                             : "border-line-strong text-ink-faint group-hover:border-line-strong/80",
                         )}
                       >
@@ -50,7 +50,7 @@ export default function IoTArchitectureSection() {
                         <span
                           className={cn(
                             "w-px flex-1 transition-colors duration-300",
-                            isActive || active > i ? "bg-emerald/50" : "bg-line-strong",
+                            isActive || active > i ? "bg-emerald-fill/50" : "bg-line-strong",
                           )}
                         />
                       )}

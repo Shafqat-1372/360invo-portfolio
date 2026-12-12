@@ -66,7 +66,7 @@ describe("ContactForm — blocked pop-up (the critical path)", () => {
     render(<ContactForm />);
 
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: /send via email/i }));
+    await user.click(screen.getByRole("button", { name: /send via whatsapp/i }));
 
     expect(screen.getByRole("alert")).toHaveTextContent(/blocked the new tab/i);
   });
@@ -147,5 +147,89 @@ describe("ContactForm — verified open", () => {
     await user.click(screen.getByRole("button", { name: /send via whatsapp/i }));
     await user.click(screen.getByRole("button", { name: /start a new inquiry/i }));
     expect(screen.getByLabelText(/^name$/i)).toHaveValue("");
+  });
+});
+
+
+describe("ContactForm — Netlify Forms submission (the primary path)", () => {
+  function mockFetch(ok: boolean) {
+    const spy = vi.fn().mockResolvedValue({ ok } as Response);
+    vi.stubGlobal("fetch", spy);
+    return spy;
+  }
+
+  it("POSTs every field to the Netlify form endpoint", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = mockFetch(true);
+    render(<ContactForm />);
+
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchSpy.mock.calls[0];
+    expect(url).toBe("/__forms.html");
+    expect(init.method).toBe("POST");
+
+    const body = new URLSearchParams(init.body as string);
+    expect(body.get("form-name")).toBe("project-inquiry");
+    expect(body.get("name")).toBe("Ada Lovelace");
+    expect(body.get("email")).toBe("ada@example.com");
+    expect(body.get("projectType")).toBe("Edge AI");
+    expect(body.get("timeline")).toBe("1–3 Months");
+    expect(body.get("description")).toContain("on-device anomaly detector");
+  });
+
+  it("shows a thank-you message once the submission is accepted", async () => {
+    const user = userEvent.setup();
+    mockFetch(true);
+    render(<ContactForm />);
+
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(/we.{0,3}ve received your enquiry/i);
+  });
+
+  /** A non-OK response must never be reported to the visitor as sent. */
+  it("reports failure and preserves input when the request is rejected", async () => {
+    const user = userEvent.setup();
+    mockFetch(false);
+    render(<ContactForm />);
+
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn.{0,3}t send that/i);
+
+    await user.click(screen.getByRole("button", { name: /back to the form and retry/i }));
+    expect(screen.getByLabelText(/^name$/i)).toHaveValue("Ada Lovelace");
+  });
+
+  it("does not submit when validation fails", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = mockFetch(true);
+    render(<ContactForm />);
+
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(screen.getByText(/name is required/i)).toBeInTheDocument();
+  });
+
+  it("silently discards a submission when the honeypot is filled", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = mockFetch(true);
+    const { container } = render(<ContactForm />);
+
+    await fillValidForm(user);
+    const honeypot = container.querySelector<HTMLInputElement>('input[name="bot-field"]');
+    expect(honeypot).not.toBeNull();
+    await user.type(honeypot!, "i-am-a-bot");
+    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+
+    // No request is made, and the bot sees the normal success state.
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(await screen.findByRole("status")).toBeInTheDocument();
   });
 });

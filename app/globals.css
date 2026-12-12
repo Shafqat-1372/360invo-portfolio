@@ -30,6 +30,8 @@
   --color-emerald-bright: #2be0a6;
   --color-teal: #38bde0;
   --color-blue: #1e3a8a;
+  --color-emerald-fill: #00c98d;
+  --color-on-emerald: #04150f;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -46,6 +48,79 @@
   --dur-sheen: 700ms;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Light theme
+   ---------------------------------------------------------------------------
+   Same token names, redefined — components never hard-code a colour, so both
+   themes come from this one place.
+
+   Resolution order:
+     - no JS / no stored choice -> :root is dark (the brand's primary look),
+       unless the device explicitly asks for light
+     - an explicit choice -> [data-theme] wins over the media query
+
+   All values verified against WCAG 2.2 AA (SC 1.4.3): the worst pairing is
+   emerald on the `soft` surface at 5.31:1. The accent needs a darker variant
+   in light mode because #00c98d scores only 2.16:1 on white as text; it stays
+   the fill colour, where dark text on it scores 8.68:1.
+   ------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-abyss: #f5f7fa;
+    --color-navy: #eceff5;
+    --color-navy-elevated: #ffffff;
+    --color-navy-soft: #e6ebf2;
+
+    --color-line: rgba(15, 32, 60, 0.10);
+    --color-line-strong: rgba(15, 32, 60, 0.18);
+
+    --color-ink: #0b1220;
+    --color-ink-muted: #414d66;
+    --color-ink-faint: #515e76;
+
+    /* Fill stays #00c98d (dark text on it = 8.68:1); the text/accent tone is
+       darkened so it is legible on light surfaces. */
+    --color-emerald: #036d4d;
+    --color-emerald-bright: #02563d;
+    --color-emerald-fill: #00c98d;
+  --color-on-emerald: #04150f;
+    --color-teal: #0b5f77;
+    --color-blue: #1e3a8a;
+  }
+}
+
+:root[data-theme="light"] {
+  --color-abyss: #f5f7fa;
+  --color-navy: #eceff5;
+  --color-navy-elevated: #ffffff;
+  --color-navy-soft: #e6ebf2;
+
+  --color-line: rgba(15, 32, 60, 0.10);
+  --color-line-strong: rgba(15, 32, 60, 0.18);
+
+  --color-ink: #0b1220;
+  --color-ink-muted: #414d66;
+  --color-ink-faint: #515e76;
+
+  /* Fill stays #00c98d (dark text on it = 8.68:1); the text/accent tone is
+     darkened so it is legible on light surfaces. */
+  --color-emerald: #036d4d;
+  --color-emerald-bright: #02563d;
+  --color-emerald-fill: #00c98d;
+  --color-on-emerald: #04150f;
+  --color-teal: #0b5f77;
+  --color-blue: #1e3a8a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 @theme inline {
   --color-abyss: var(--color-abyss);
   --color-navy: var(--color-navy);
@@ -60,6 +135,8 @@
   --color-emerald-bright: var(--color-emerald-bright);
   --color-teal: var(--color-teal);
   --color-blue: var(--color-blue);
+  --color-emerald-fill: var(--color-emerald-fill);
+  --color-on-emerald: var(--color-on-emerald);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
@@ -93,6 +170,7 @@
 }
 
 html {
+  color-scheme: dark light;
   scroll-behavior: smooth;
   background: var(--color-abyss);
   /* WCAG 2.2 AA (SC 2.4.11 Focus Not Obscured). The header is position:fixed,

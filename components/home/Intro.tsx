@@ -10,11 +10,11 @@ export default function Intro() {
       <Container>
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
           <SectionHeading
-            eyebrow="About 360.Invo"
+            eyebrow="About 360Invo"
             title="Engineering Where Hardware Meets Intelligence"
             description={
               <>
-                360.Invo is a technology and product engineering company focused on
+                360Invo is a technology and product engineering company focused on
                 developing intelligent, connected, and practical technology solutions.
                 <br />
                 <br />

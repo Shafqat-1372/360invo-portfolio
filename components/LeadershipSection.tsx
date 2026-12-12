@@ -32,7 +32,7 @@ export default function LeadershipSection() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald/7 blur-[150px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-fill/7 blur-[150px]"
         aria-hidden="true"
       />
 
@@ -45,7 +45,7 @@ export default function LeadershipSection() {
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
-              The People Behind 360<span className="text-emerald-bright">.</span>Invo
+              The People Behind 360<span className="text-emerald-bright">Invo</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>

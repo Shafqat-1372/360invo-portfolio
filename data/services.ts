@@ -12,7 +12,7 @@ export type Service = {
 };
 
 /**
- * The seven engineering divisions 360.Invo offers.
+ * The seven engineering divisions 360Invo offers.
  *
  * Capability tags describe the discipline each division covers — they are not
  * claims of completed commercial deployments. No client names, project

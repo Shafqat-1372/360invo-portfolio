@@ -20,7 +20,7 @@ export default function EdgeAISection() {
   return (
     <section className="relative overflow-hidden border-t border-line bg-navy py-24 lg:py-32">
       <div
-        className="pointer-events-none absolute left-[-10%] top-1/3 h-[420px] w-[420px] rounded-full bg-emerald/6 blur-[150px]"
+        className="pointer-events-none absolute left-[-10%] top-1/3 h-[420px] w-[420px] rounded-full bg-emerald-fill/6 blur-[150px]"
         aria-hidden="true"
       />
       <Container className="relative">

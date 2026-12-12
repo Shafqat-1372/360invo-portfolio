@@ -24,7 +24,7 @@ export default function FounderNote() {
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-1 ring-line-strong sm:h-28 sm:w-28">
                 <Image
                   src={founder.photo}
-                  alt={`${founder.name}, ${founder.designation ?? "360.Invo"} — portrait`}
+                  alt={`${founder.name}, ${founder.designation ?? "360Invo"} — portrait`}
                   placeholder="blur"
                   fill
                   sizes="(min-width: 640px) 112px, 96px"
@@ -51,7 +51,7 @@ export default function FounderNote() {
                 href="/about"
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-bright transition-colors hover:text-ink"
               >
-                More about 360.Invo
+                More about 360Invo
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>

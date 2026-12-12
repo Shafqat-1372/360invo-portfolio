@@ -10,7 +10,7 @@ export default function WhyUsSection() {
   return (
     <section className="relative border-t border-line bg-abyss py-24 lg:py-32">
       <Container>
-        <SectionHeading eyebrow="Why 360.Invo" title="Engineering With Purpose" align="center" />
+        <SectionHeading eyebrow="Why 360Invo" title="Engineering With Purpose" align="center" />
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {pillars.map((pillar, i) => {

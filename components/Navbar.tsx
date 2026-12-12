@@ -9,6 +9,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/data/nav";
 import Button from "@/components/Button";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -161,12 +162,12 @@ export default function Navbar() {
             <Link
               href="/"
               className="flex items-center gap-3"
-              aria-label="360.Invo home"
+              aria-label="360Invo home"
             >
               <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-line-strong">
                 <Image
                   src="/logo.jpg"
-                  alt="360.Invo logo"
+                  alt="360Invo logo"
                   fill
                   sizes="40px"
                   className="object-cover"
@@ -174,7 +175,7 @@ export default function Navbar() {
                 />
               </span>
               <span className="font-display text-lg font-semibold tracking-tight text-ink">
-                360<span className="text-emerald-bright">.</span>Invo
+                360<span className="text-emerald-bright">Invo</span>
               </span>
             </Link>
 
@@ -203,12 +204,15 @@ export default function Navbar() {
               })}
             </nav>
 
-            <div className="hidden lg:block">
+            <div className="hidden items-center gap-3 lg:flex">
+              <ThemeToggle />
               <Button href="/contact" size="md">
                 Discuss Your Project
               </Button>
             </div>
 
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
             <button
               ref={toggleRef}
               type="button"
@@ -220,6 +224,7 @@ export default function Navbar() {
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
+            </div>
           </div>
         </div>
       </div>

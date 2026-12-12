@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   title: {
-    default: "360.Invo — Engineering Intelligent Solutions for a Connected World",
-    template: "%s | 360.Invo",
+    default: "360Invo — Engineering Intelligent Solutions for a Connected World",
+    template: "%s | 360Invo",
   },
   description:
-    "360.Invo is a technology and engineering solutions company. We bring embedded engineering, electronics, IoT, software, mobile, AI and Edge AI together to build intelligent, connected and purpose-driven systems.",
+    "360Invo is a technology and engineering solutions company. We bring embedded engineering, electronics, IoT, software, mobile, AI and Edge AI together to build intelligent, connected and purpose-driven systems.",
   keywords: [
     "Technology and Engineering Solutions Company",
     "Embedded Engineering Services",
@@ -62,16 +62,16 @@ export const metadata: Metadata = {
     "AI at the Edge",
   ],
   openGraph: {
-    title: "360.Invo — Engineering Intelligent Solutions for a Connected World",
+    title: "360Invo — Engineering Intelligent Solutions for a Connected World",
     description:
       "Embedded engineering, IoT, software, mobile, AI and Edge AI — engineered as one connected system.",
     url: siteUrl,
-    siteName: "360.Invo",
+    siteName: "360Invo",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "360.Invo — Engineering Intelligent Solutions for a Connected World",
+    title: "360Invo — Engineering Intelligent Solutions for a Connected World",
     description:
       "Embedded engineering, IoT, software, mobile, AI and Edge AI — engineered as one connected system.",
   },
@@ -91,7 +91,7 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "360.Invo",
+    name: "360Invo",
     url: siteUrl,
     publisher: { "@id": `${siteUrl}/#organization` },
   };
@@ -100,11 +100,11 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "360.Invo",
+    name: "360Invo",
     url: siteUrl,
     logo: `${siteUrl}/logo.jpg`,
     description:
-      "360.Invo is a technology and product engineering company specializing in embedded systems, IoT devices, mobile applications, Edge AI, and TinyML.",
+      "360Invo is a technology and product engineering company specializing in embedded systems, IoT devices, mobile applications, Edge AI, and TinyML.",
     slogan: "Engineering Intelligent Solutions for a Connected World.",
     email: siteConfig.email,
     telephone: siteConfig.phone,
@@ -148,10 +148,22 @@ export default function RootLayout({
           The timer is a safety net: if the main bundle fails to hydrate, reveal
           everything rather than leaving the page blank.
         */}
+        {/* Default matches the dark theme; ThemeToggle rewrites it on change. */}
+        <meta name="theme-color" content="#080b12" />
         <script
           dangerouslySetInnerHTML={{
             __html:
               "var d=document.documentElement;d.classList.add('js');" +
+              // Theme is resolved before first paint so there is no flash of
+              // the wrong palette. Stored choice wins; otherwise follow the
+              // device, defaulting to dark when it expresses no preference.
+              "try{var s=localStorage.getItem('360invo-theme');" +
+              "var t=s==='light'||s==='dark'?s:" +
+              "(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');" +
+              "d.setAttribute('data-theme',t);" +
+              "var m=document.querySelector('meta[name=\\'theme-color\\']');" +
+              "if(m)m.setAttribute('content',t==='light'?'#f5f7fa':'#080b12');" +
+              "}catch(e){d.setAttribute('data-theme','dark');}" +
               "setTimeout(function(){d.classList.add('reveal-all')},2500);",
           }}
         />
@@ -169,7 +181,7 @@ export default function RootLayout({
         <MotionProvider>
           <a
             href="#main-content"
-            className="fixed left-2 top-2 z-[100] -translate-y-24 rounded bg-emerald px-4 py-2 text-sm font-semibold text-abyss transition-transform focus:translate-y-0"
+            className="fixed left-2 top-2 z-[100] -translate-y-24 rounded bg-emerald-fill px-4 py-2 text-sm font-semibold text-on-emerald transition-transform focus:translate-y-0"
           >
             Skip to content
           </a>

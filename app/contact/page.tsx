@@ -10,7 +10,7 @@ import { siteConfig, gmailComposeHref, whatsappHref } from "@/data/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Discuss Your Engineering Project",
   description:
-    "Start a conversation with 360.Invo about an embedded system, IoT product, mobile application, or Edge AI solution.",
+    "Start a conversation with 360Invo about an embedded system, IoT product, mobile application, or Edge AI solution.",
   path: "/contact",
 });
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
     <section className="relative overflow-hidden border-b border-line bg-abyss pb-24 pt-36 lg:pb-32 lg:pt-44">
       <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-[0.18]" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute left-1/2 top-[-15%] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald/6 blur-[150px]"
+        className="pointer-events-none absolute left-1/2 top-[-15%] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-fill/6 blur-[150px]"
         aria-hidden="true"
       />
       <Container className="relative">
